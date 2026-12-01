@@ -30,13 +30,21 @@ export async function createDexieStore(name = 'holdem-lab-flashcards'): Promise<
   return {
     persistent: true,
     getReviews: () => db.reviews.toArray(),
-    putReview: async (r) => void (await db.reviews.put(r)),
-    addHistory: async (h) => void (await db.history.add({ ...h })),
+    putReview: async (r) => {
+      await db.reviews.put(r);
+    },
+    addHistory: async (h) => {
+      await db.history.add({ ...h });
+    },
     getHistory: async (since) => (await db.history.where('at').aboveOrEqual(since).toArray()).map(strip),
     getEquity: async (k) => (await db.equityCache.get(k))?.value,
-    putEquity: async (k, v) => void (await db.equityCache.put({ key: k, value: v })),
+    putEquity: async (k, v) => {
+      await db.equityCache.put({ key: k, value: v });
+    },
     getSettings,
-    putSettings: async (s) => void (await db.settings.put({ key: 'settings', value: s })),
+    putSettings: async (s) => {
+      await db.settings.put({ key: 'settings', value: s });
+    },
     exportAll: async () => ({
       version: 1,
       reviews: await db.reviews.toArray(),

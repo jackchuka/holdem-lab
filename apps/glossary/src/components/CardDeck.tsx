@@ -54,7 +54,7 @@ export function CardDeck({ cards, active = true }: { cards: DeckCard[]; active?:
   // position before it slides in.
   useLayoutEffect(() => {
     if (slide.phase !== 'enter') return;
-    void slideEl.current?.offsetWidth;
+    slideEl.current?.getBoundingClientRect();
     setSlide({ phase: 'in', step: slide.step });
   }, [slide]);
 
