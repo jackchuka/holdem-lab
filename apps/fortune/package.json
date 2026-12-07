@@ -29,7 +29,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^31.0.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "vite": "^8.4.1",
     "vite-plugin-pwa": "^2.0.0"
   }
