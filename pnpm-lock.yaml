@@ -171,7 +171,7 @@ importers:
         version: 1.66.0
       '@vite-pwa/assets-generator':
         specifier: ^2.0.0
-        version: 2.0.0(@types/node@24.19.0)
+        version: 2.0.0(@types/node@24.19.5)
       jsdom:
         specifier: ^31.2.0
         version: 31.2.0
@@ -186,7 +186,7 @@ importers:
         version: 7.0.2
       vitest:
         specifier: ^5.1.2
-        version: 5.1.2(@types/node@24.19.0)(jsdom@31.2.0)(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))
+        version: 5.1.2(@types/node@24.19.5)(jsdom@31.2.0)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
 
   apps/chips:
     dependencies:
@@ -216,8 +216,8 @@ importers:
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
-        specifier: ^24.0.0
-        version: 24.19.0
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -229,13 +229,13 @@ importers:
         version: 0.187.0
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))
+        version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
       vite-plugin-pwa:
         specifier: ^2.0.0
-        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.0))(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
+        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
 
   apps/equity:
     dependencies:
@@ -265,8 +265,8 @@ importers:
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
-        specifier: ^24.0.0
-        version: 24.19.0
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -275,13 +275,13 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))
+        version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
       vite-plugin-pwa:
         specifier: ^2.0.0
-        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.0))(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
+        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
 
   apps/flashcards:
     dependencies:
@@ -317,8 +317,8 @@ importers:
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
-        specifier: ^24.0.0
-        version: 24.19.0
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -327,16 +327,16 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))
+        version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
       fake-indexeddb:
         specifier: ^6.2.8
         version: 6.2.8
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
       vite-plugin-pwa:
         specifier: ^2.0.0
-        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.0))(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
+        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
 
   apps/fortune:
     dependencies:
@@ -363,8 +363,8 @@ importers:
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
-        specifier: ^24.0.0
-        version: 24.19.0
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -373,16 +373,16 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))
+        version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
       sharp:
         specifier: ^0.35.6
-        version: 0.35.6(@types/node@24.19.0)
+        version: 0.35.6(@types/node@24.19.5)
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
       vite-plugin-pwa:
         specifier: ^2.0.0
-        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.0))(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
+        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
 
   apps/glossary:
     dependencies:
@@ -406,8 +406,8 @@ importers:
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@types/node':
-        specifier: ^24.0.0
-        version: 24.19.0
+        specifier: ^24.19.5
+        version: 24.19.5
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
@@ -416,13 +416,13 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))
+        version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
       vite-plugin-pwa:
         specifier: ^2.0.0
-        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.0))(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
+        version: 2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1)
 
   apps/home:
     dependencies:
@@ -437,14 +437,14 @@ importers:
         specifier: workspace:*
         version: link:../../packages/assets
       '@types/node':
-        specifier: ^24.0.0
-        version: 24.19.0
+        specifier: ^24.19.5
+        version: 24.19.5
       sharp:
         specifier: ^0.35.6
-        version: 0.35.6(@types/node@24.19.0)
+        version: 0.35.6(@types/node@24.19.5)
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
 
   packages/assets: {}
 
@@ -487,7 +487,7 @@ importers:
         version: 19.3.0(@types/react@19.3.3)
       '@vitejs/plugin-react':
         specifier: ^6.3.1
-        version: 6.3.1(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))
+        version: 6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -496,7 +496,7 @@ importers:
         version: 19.3.1(react@19.3.1)
       vite:
         specifier: ^8.4.2
-        version: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+        version: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
 
 packages:
 
@@ -1738,8 +1738,8 @@ packages:
   '@types/estree@1.0.9':
     resolution: {integrity: sha512-GhdPgy1el4/ImP05X05Uw4cw2/M93BCUmnEvWZNStlCzEKME4Fkk+YpoA5OiHNQmoS7Cafb8Xa3Pya8m1Qrzeg==}
 
-  '@types/node@24.19.0':
-    resolution: {integrity: sha512-zY+5tKxXdhGh1PYI0ac+7juvEu4OI6vWtVVoj5i2m42jxAY1U+zHGt6QCyOFwykdP62sM3MJ9stoYYUw5aCWew==}
+  '@types/node@24.19.5':
+    resolution: {integrity: sha512-ec/rFZqAUZi/EC7ULlCz+5PA1LhVyJRuKosNWxIwxqmTBl2s3HrNfHePxJboPKzzjPl4POoSp1b0bSyrjz2sRQ==}
 
   '@types/react-dom@19.3.0':
     resolution: {integrity: sha512-ZI7bU42mZXXKHn/qNLEw2IrbiINU7X5+vfgdixBHkCNpYWXjKgfQ/P+uyGb5CjOLB9UcnTeg3rylQtV2hym44Q==}
@@ -4449,7 +4449,7 @@ snapshots:
 
   '@types/estree@1.0.9': {}
 
-  '@types/node@24.19.0':
+  '@types/node@24.19.5':
     dependencies:
       undici-types: 7.24.6
 
@@ -4542,30 +4542,30 @@ snapshots:
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
 
-  '@vite-pwa/assets-generator@2.0.0(@types/node@24.19.0)':
+  '@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5)':
     dependencies:
       cac: 7.0.0
       consola: 3.4.2
       picocolors: 1.1.1
-      sharp: 0.35.6(@types/node@24.19.0)
-      sharp-ico: 0.1.5(@types/node@24.19.0)
+      sharp: 0.35.6(@types/node@24.19.5)
+      sharp-ico: 0.1.5(@types/node@24.19.5)
       unconfig: 7.5.0
     transitivePeerDependencies:
       - '@types/node'
 
-  '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))':
+  '@vitejs/plugin-react@6.3.1(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))':
     dependencies:
       '@rolldown/pluginutils': 1.1.1
-      vite: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
 
-  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))':
+  '@vitest/mocker@5.1.2(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       '@vitest/spy': 5.1.2
       estree-walker: 3.0.3
       magic-string: 1.4.5
     optionalDependencies:
-      vite: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
 
   '@vitest/spy@5.1.2': {}
 
@@ -5598,15 +5598,15 @@ snapshots:
       es-errors: 1.3.0
       es-object-atoms: 1.1.2
 
-  sharp-ico@0.1.5(@types/node@24.19.0):
+  sharp-ico@0.1.5(@types/node@24.19.5):
     dependencies:
       decode-ico: 0.4.1
       ico-endec: 0.1.6
-      sharp: 0.35.6(@types/node@24.19.0)
+      sharp: 0.35.6(@types/node@24.19.5)
     transitivePeerDependencies:
       - '@types/node'
 
-  sharp@0.35.6(@types/node@24.19.0):
+  sharp@0.35.6(@types/node@24.19.5):
     dependencies:
       '@img/colour': 1.1.0
       detect-libc: 2.1.2
@@ -5637,7 +5637,7 @@ snapshots:
       '@img/sharp-win32-arm64': 0.35.6
       '@img/sharp-win32-ia32': 0.35.6
       '@img/sharp-win32-x64': 0.35.6
-      '@types/node': 24.19.0
+      '@types/node': 24.19.5
 
   shebang-command@2.0.0:
     dependencies:
@@ -5909,20 +5909,20 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  vite-plugin-pwa@2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.0))(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1):
+  vite-plugin-pwa@2.0.0(@vite-pwa/assets-generator@2.0.0(@types/node@24.19.5))(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))(workbox-build@7.4.1)(workbox-window@7.4.1):
     dependencies:
       debug: 4.4.3
       pretty-bytes: 6.1.1
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
       workbox-build: 7.4.1
       workbox-window: 7.4.1
     optionalDependencies:
-      '@vite-pwa/assets-generator': 2.0.0(@types/node@24.19.0)
+      '@vite-pwa/assets-generator': 2.0.0(@types/node@24.19.5)
     transitivePeerDependencies:
       - supports-color
 
-  vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4):
+  vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
@@ -5930,16 +5930,16 @@ snapshots:
       rolldown: 1.4.0
       tinyglobby: 0.2.17
     optionalDependencies:
-      '@types/node': 24.19.0
+      '@types/node': 24.19.5
       fsevents: 2.3.3
       jiti: 2.7.0
       napi-windows-process-start-time: 0.1.0
       terser: 5.51.4
 
-  vitest@5.1.2(@types/node@24.19.0)(jsdom@31.2.0)(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)):
+  vitest@5.1.2(@types/node@24.19.5)(jsdom@31.2.0)(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)):
     dependencies:
       '@types/chai': 5.2.3
-      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4))
+      '@vitest/mocker': 5.1.2(vite@8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4))
       chai: 6.3.0
       es-module-lexer: 2.3.2
       expect-type: 1.4.0
@@ -5950,10 +5950,10 @@ snapshots:
       tinybench: 6.2.4
       tinyexec: 1.3.1
       tinyglobby: 0.2.17
-      vite: 8.4.2(@types/node@24.19.0)(jiti@2.7.0)(terser@5.51.4)
+      vite: 8.4.2(@types/node@24.19.5)(jiti@2.7.0)(terser@5.51.4)
       why-is-node-running: 3.2.1
     optionalDependencies:
-      '@types/node': 24.19.0
+      '@types/node': 24.19.5
       jsdom: 31.2.0
     transitivePeerDependencies:
       - msw
