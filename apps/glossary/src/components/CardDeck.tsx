@@ -82,8 +82,7 @@ export function CardDeck({ cards, active = true }: { cards: DeckCard[]; active?:
     if (slide.phase !== 'idle') return;
     start.current = { x: e.clientX, y: e.clientY };
     swiped.current = false;
-    // jsdom has no pointer capture.
-    e.currentTarget.setPointerCapture?.(e.pointerId);
+    e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onPointerMove = (e: PointerEvent) => {
     if (!start.current) return;

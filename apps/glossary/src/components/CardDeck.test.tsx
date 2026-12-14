@@ -9,6 +9,8 @@ afterEach(cleanup);
 
 // jsdom may lack PointerEvent; MouseEvent carries clientX/clientY the same way.
 if (!('PointerEvent' in window)) Object.assign(window, { PointerEvent: MouseEvent });
+// Synthetic pointer events have no active pointer, so jsdom's setPointerCapture would throw.
+Element.prototype.setPointerCapture = () => {};
 
 const term = (id: string, en: string, ja: string): Term => ({
   id,
@@ -137,7 +139,7 @@ describe('CardDeck', () => {
 
   describe('slide animation', () => {
     const slide = () => screen.getByTestId('card-slide');
-    // jsdom has no matchMedia; stubbing it opts the deck into animations.
+    // The test setup defaults to reduced motion; this opts the deck into animations.
     const allowMotion = () =>
       vi.stubGlobal('matchMedia', (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {} }));
     afterEach(() => vi.unstubAllGlobals());

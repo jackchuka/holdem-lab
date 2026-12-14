@@ -55,7 +55,8 @@ export function RangeGrid({ range, onChange, overlay, onCellTap, label, highligh
             onPointerDown={
               onChange
                 ? (e) => {
-                    (e.target as Element).releasePointerCapture?.(e.pointerId);
+                    const el = e.target as Element;
+                    if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId);
                     painting.current = !range.has(hc);
                     draft.current = null;
                     setDragging(true);
