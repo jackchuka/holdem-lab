@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, waitFor } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { applyReview } from '../srs/schedule';
 import { I18nProvider, createTranslator } from '../i18n/i18n';
@@ -23,7 +23,6 @@ const renderSettings = (store: Store, onSettings = vi.fn()) =>
   );
 
 afterEach(() => {
-  cleanup();
   vi.restoreAllMocks();
 });
 
