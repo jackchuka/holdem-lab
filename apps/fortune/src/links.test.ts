@@ -9,6 +9,7 @@ describe('appLinks', () => {
       equity: '../equity/',
       fortune: '../fortune/',
       chips: '../chips/',
+      clock: '../clock/',
     });
   });
 
@@ -19,6 +20,7 @@ describe('appLinks', () => {
       equity: `http://localhost:${DEV_PORTS.equity}/`,
       fortune: `http://localhost:${DEV_PORTS.fortune}/`,
       chips: `http://localhost:${DEV_PORTS.chips}/`,
+      clock: `http://localhost:${DEV_PORTS.clock}/`,
     });
   });
 
