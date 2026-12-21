@@ -85,12 +85,9 @@ describe('Participant', () => {
   });
 
   it('asks to rescan on a broken token', async () => {
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] });
     render(<Participant token="#v1.broken" />);
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(0);
-    });
-    expect(screen.getByText('QR を読み直してください')).toBeTruthy();
+    // Decoding runs a real decompression stream, so the rejection can take a moment to arrive.
+    expect(await screen.findByText('QR を読み直してください')).toBeTruthy();
   });
 
   it('shows the right level right after the page becomes visible again', async () => {
