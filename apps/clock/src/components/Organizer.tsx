@@ -1,6 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useChime, useWakeLock } from '../alerts';
-import { elapsedAt, extendBreak, jump, pause, positionAt, resume, type ClockState } from '../clock';
+import {
+  elapsedAt,
+  extendBreak,
+  jump,
+  nextTime,
+  pause,
+  positionAt,
+  resume,
+  schedule,
+  startNow,
+  startsAt,
+  type ClockState,
+} from '../clock';
 import { useI18n } from '../i18n/i18n';
 import type { Players } from '../players';
 import { encodeShare, shareUrl } from '../share';
@@ -38,9 +50,11 @@ export function Organizer({
   const [menu, setMenu] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [display, setDisplay] = useState(false);
+  const [startTime, setStartTime] = useState('');
 
   const pos = positionAt(clock.structure, elapsedAt(clock, now));
   const onBreak = pos.item.type === 'break';
+  const scheduledAt = startsAt(clock, now);
   const started = clock.running || clock.elapsedMs > 0;
   const chime = useChime(pos.index, sound);
   useWakeLock(clock.running);
@@ -48,19 +62,20 @@ export function Organizer({
   useEffect(() => {
     let live = true;
     const base = new URL(import.meta.env.BASE_URL, location.origin).href;
-    encodeShare(clock).then(
+    encodeShare(clock, players).then(
       (token) => live && setShared({ url: shareUrl(base, token), revision: clock.revision }),
       () => live && setShared('error'),
     );
     return () => {
       live = false;
     };
-  }, [clock]);
+  }, [clock, players]);
 
   const toggle = useCallback(() => {
     chime.unlock();
     const at = Date.now();
-    onClock(clock.running ? pause(clock, at) : resume(clock, at));
+    if (startsAt(clock, at) !== null) onClock(startNow(clock, at));
+    else onClock(clock.running ? pause(clock, at) : resume(clock, at));
   }, [clock, onClock, chime.unlock]);
 
   const confirmed = () => {
@@ -132,7 +147,12 @@ export function Organizer({
     );
   }
 
-  const mainLabel = clock.running ? t('ctl.pause') : started ? t('ctl.resume') : t('ctl.start');
+  const mainLabel =
+    scheduledAt !== null ? t('ctl.startNow') : clock.running ? t('ctl.pause') : started ? t('ctl.resume') : t('ctl.start');
+  const scheduleAt = () => {
+    const at = nextTime(startTime, Date.now());
+    if (at !== null) onClock(schedule(clock, Date.now(), at));
+  };
   return (
     <div className="organizer">
       <div className="org-clock">
@@ -166,6 +186,24 @@ export function Organizer({
             ⏭
           </button>
         </div>
+        {!started && (
+          <div className="controls schedule">
+            <label className="schedule-label">
+              {t('ctl.startTime')}
+              <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+            </label>
+            <button className="btn" disabled={nextTime(startTime, now) === null} onClick={scheduleAt}>
+              {t('ctl.schedule')}
+            </button>
+          </div>
+        )}
+        {scheduledAt !== null && (
+          <div className="controls">
+            <button className="btn" onClick={() => onClock(pause(clock, Date.now()))}>
+              {t('ctl.cancelSchedule')}
+            </button>
+          </div>
+        )}
         {onBreak && (
           <div className="controls">
             <button className="btn" onClick={() => onClock(extendBreak(clock, Date.now(), 1))}>

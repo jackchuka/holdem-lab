@@ -114,6 +114,30 @@ export function resume(s: ClockState, now: number): ClockState {
   return rebase(s, now, { running: true })
 }
 
+// A scheduled start is a running clock whose anchor is still in the future: elapsedAt
+// counts nothing before the anchor, so every device starts on its own at that moment.
+export function startsAt(s: ClockState, now: number): number | null {
+  return s.running && s.elapsedMs === 0 && s.anchorAt > now ? s.anchorAt : null
+}
+
+export function schedule(s: ClockState, now: number, at: number): ClockState {
+  if (elapsedAt(s, now) > 0) return s
+  return rebase(s, now, { elapsedMs: 0, anchorAt: at, running: true })
+}
+
+export function startNow(s: ClockState, now: number): ClockState {
+  return startsAt(s, now) === null ? s : rebase(s, now, { elapsedMs: 0, running: true })
+}
+
+export function nextTime(hhmm: string, now: number): number | null {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm)
+  if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) return null
+  const d = new Date(now)
+  d.setHours(Number(m[1]), Number(m[2]), 0, 0)
+  if (d.getTime() <= now) d.setDate(d.getDate() + 1)
+  return d.getTime()
+}
+
 export function jump(s: ClockState, now: number, dir: -1 | 1): ClockState {
   const elapsed = elapsedAt(s, now)
   const { index } = positionAt(s.structure, elapsed)

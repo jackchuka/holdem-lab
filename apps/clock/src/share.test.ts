@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
 import type { ClockState } from './clock'
-import { URL_WARN_LENGTH, ShareError, decodeShare, encodeShare, shareUrl } from './share'
+import { URL_WARN_LENGTH, ShareError, decodeShare, decodeShared, encodeShare, shareUrl } from './share'
 import { SAMPLE_STRUCTURE, type Item } from './structure'
 
 const state = (running: boolean): ClockState => ({
@@ -20,6 +20,19 @@ describe('share token', () => {
       const s = state(running)
       expect(await decodeShare(await encodeShare(s))).toEqual(s)
     }
+  })
+
+  it('carries the player counts for a takeover', async () => {
+    const s = state(true)
+    const players = { entries: 15, eliminated: 3 }
+    expect(await decodeShared(await encodeShare(s, players))).toEqual({ clock: s, players })
+    expect(await decodeShared(await encodeShare(s))).toEqual({ clock: s, players: null })
+  })
+
+  it('drops invalid player counts but keeps the clock', async () => {
+    const s = state(true)
+    const shared = await decodeShared(await encodeShare(s, { entries: 1, eliminated: 2 }))
+    expect(shared).toEqual({ clock: s, players: null })
   })
 
   it('accepts a leading #', async () => {
