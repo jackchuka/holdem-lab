@@ -40,7 +40,10 @@ test('shows one app at a time and switches with tabs and arrow keys @desktop', a
   await expect(page.locator('#app-chips')).toBeVisible();
   await expect(tab(page, 'Chips')).toBeFocused();
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#app-chips')).toBeVisible();
+  await expect(page.locator('#app-clock')).toBeVisible();
+  await expect(tab(page, 'Clock')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#app-clock')).toBeVisible();
 });
 
 test('keeps the chosen app when the window narrows to phone width @desktop', async ({ page }) => {
@@ -75,7 +78,7 @@ test.describe('without JavaScript', () => {
 
   test('lists every app with links and no dead controls @desktop', async ({ page }) => {
     await page.goto('/');
-    for (const id of ['fortune', 'flashcards', 'glossary', 'equity', 'chips']) {
+    for (const id of ['fortune', 'flashcards', 'glossary', 'equity', 'chips', 'clock']) {
       await expect(page.locator(`#app-${id} h2 a`)).toBeVisible();
     }
     await expect(page.locator('#tabs')).toBeHidden();

@@ -35,6 +35,13 @@ export const APPS = [
       en: 'Four chip tricks, from the riffle to the thumb flip, broken down in 3D with every fingertip’s pressure shown. Slow it down and watch from five angles.',
     },
   },
+  {
+    id: 'clock', title: 'Clock', ja: 'トーナメントのブラインドクロック', en: 'Tournament blind clock', devPort: 5178, shot: 'clock-participant.png',
+    lead: {
+      ja: 'AI に作らせたストラクチャーを貼るだけで動くブラインドクロック。参加者は QR を読むだけで、自分のスマホに同じ時計が出る。サーバーは使わない。',
+      en: 'A blind clock that runs from a structure your AI wrote: just paste it in. Players scan a QR code and get the same clock on their own phones. No server involved.',
+    },
+  },
 ] as const;
 
 export const HOME_DEV_PORT = 5170;
