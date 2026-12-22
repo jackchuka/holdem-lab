@@ -18,7 +18,7 @@ function OrderArrow({ from, to }: { from: number; to: number }) {
   return <Arrow d={d} from={pts[7]} to={pts[8]} width={3} />;
 }
 
-export function TableOrder() {
+export function TableOrder({ board = BOARD }: { board?: string[] } = {}) {
   const { t } = useI18n();
   const [dx, dy] = [96, 172];
   const [sbx, sby] = [94, 112];
@@ -44,12 +44,17 @@ export function TableOrder() {
       <Label x={bbx + 18} y={bby + 7} anchor="start" fill="var(--card-bg)">
         BB
       </Label>
-      {BOARD.map((c, i) => (
-        <CardFace key={c} card={c} x={CX + (i - 2) * 28 + 6} y={CY - 2} w={25} />
+      {board.map((c, i) => (
+        <CardFace key={c} card={c} x={CX + 6 + (i - (board.length - 1) / 2) * 28} y={CY - 2} w={25} />
       ))}
-      <Label x={CX + 6} y={CY + 36} size={14} fill="var(--card-bg)">
-        {t('illus.text.board')}
-      </Label>
+      {board.length > 0 && (
+        <Label x={CX + 6} y={CY + 36} size={14} fill="var(--card-bg)">
+          {t('illus.text.board')}
+        </Label>
+      )}
     </Frame>
   );
 }
+
+export const TableOrderPreflop = () => <TableOrder board={[]} />;
+export const TableOrderFlop = () => <TableOrder board={BOARD.slice(0, 3)} />;

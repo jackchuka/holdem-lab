@@ -15,6 +15,8 @@ const IDS: IllustrationId[] = [
   'fold-slide',
   'fold-bad-throw',
   'table-order',
+  'table-order-preflop',
+  'table-order-flop',
   'chips-one-motion',
   'chips-string-bet',
   'chips-single-big',
@@ -64,6 +66,18 @@ describe('illustrations', () => {
     renderIn('ja', <Illustration id="fold-slide" />);
     expect(screen.queryByText('○')).toBeNull();
     expect(screen.queryByText('✕')).toBeNull();
+  });
+
+  it('draws the board cards matching the street', () => {
+    const cards = (id: IllustrationId) => {
+      const { container } = renderIn('ja', <Illustration id={id} />);
+      const n = container.querySelectorAll('svg text').length;
+      cleanup();
+      return n;
+    };
+    const full = cards('table-order');
+    expect(cards('table-order-flop')).toBeLessThan(full);
+    expect(cards('table-order-preflop')).toBeLessThan(cards('table-order-flop'));
   });
 
   it('uses no gradient', () => {

@@ -232,3 +232,16 @@ describe('tx', () => {
     expect(tx({ ja: 'あ', en: 'a' }, 'en')).toBe('a');
   });
 });
+
+describe('table quiz figures', () => {
+  it('shows no board preflop and only the flop on the flop question', () => {
+    const qs = QUIZZES.flatMap((q) => q.questions);
+    const fig = (id: string) => {
+      const q = qs.find((x) => x.id === id);
+      const f = q && 'figure' in q ? q.figure : undefined;
+      return f && f.kind === 'illustration' ? f.id : undefined;
+    };
+    expect(fig('first-preflop')).toBe('table-order-preflop');
+    expect(fig('first-flop')).toBe('table-order-flop');
+  });
+});

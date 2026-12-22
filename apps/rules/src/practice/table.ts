@@ -124,7 +124,7 @@ export function startHand({ stacks, button, sb, bb, bbAnte = 0 }: { stacks: numb
 export const minRaiseTo = (s: TableState) => s.currentBet + Math.max(s.lastRaise, s.bb);
 
 // Why the player to act may not put in more than a call, if they may not.
-// TDA Rule 43: a player who already acted may raise again only when facing at least a full raise since then.
+// A player who already acted may raise again only when facing at least a full raise since then.
 export function raiseBlock(s: TableState): RaiseBlock | null {
   const i = s.toAct;
   if (!seats(s).some((j) => j !== i && canAct(s, j))) return 'alone';

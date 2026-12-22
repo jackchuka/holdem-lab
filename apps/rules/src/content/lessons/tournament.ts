@@ -154,8 +154,8 @@ const allIn: Lesson = {
   title: { ja: 'オールイン', en: 'All-in' },
   blocks: [
     p(
-      '持っているチップを全部賭けることを、オールインといいます。自分の番なら、ベットやレイズやコールの代わりに、いつでもオールインできます。',
-      'Betting every chip you have is called going all-in. On your turn, you can always go all-in instead of betting, raising or calling.',
+      '持っているチップを全部賭けることを、オールインといいます。自分の番なら、ベットやレイズやコールの代わりに、基本的にいつでもオールインできます。',
+      'Betting every chip you have is called going all-in. On your turn, you can usually go all-in instead of betting, raising or calling.',
     ),
     p(
       '「オールイン」と声に出して言えば、チップの額を数えて言わなくてもかまいません。',

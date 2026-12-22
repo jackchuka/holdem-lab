@@ -12,11 +12,12 @@ const ACTIONS: Option[] = [
   opt('レイズ', 'Raise'),
 ];
 
-const TABLE = {
-  kind: 'illustration',
-  id: 'table-order',
-  caption: tx('テーブルを上から見たところ。順番は時計回り', 'The table from above. Play moves clockwise'),
-} as const;
+const tableFigure = (id: 'table-order-preflop' | 'table-order-flop') =>
+  ({
+    kind: 'illustration',
+    id,
+    caption: tx('テーブルを上から見たところ。順番は時計回り', 'The table from above. Play moves clockwise'),
+  }) as const;
 
 const questions: Question[] = [
   {
@@ -99,7 +100,7 @@ const questions: Question[] = [
       'カードが配られました。プリフロップで最初にアクションするのは誰？',
       'The cards are dealt. Who acts first preflop?',
     ),
-    figure: TABLE,
+    figure: tableFigure('table-order-preflop'),
     options: [
       opt('ボタンの人', 'The button'),
       opt('SB の人', 'The small blind'),
@@ -120,7 +121,7 @@ const questions: Question[] = [
       'フロップが出ました。全員がまだハンドに残っています。最初にアクションするのは誰？',
       'The flop is out and everyone is still in the hand. Who acts first?',
     ),
-    figure: TABLE,
+    figure: tableFigure('table-order-flop'),
     options: [
       opt('ボタンの人', 'The button'),
       opt('SB の人', 'The small blind'),

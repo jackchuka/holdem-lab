@@ -6,7 +6,7 @@ import { FoldBadThrow, FoldSlide } from './fold';
 import { Verdict } from './parts';
 import { PeekBadLift, PeekCorner, PeekCover, Protector } from './peek';
 import { SidePot } from './sidepot';
-import { TableOrder } from './table';
+import { TableOrder, TableOrderFlop, TableOrderPreflop } from './table';
 
 export const ILLUSTRATIONS: Record<IllustrationId, () => JSX.Element> = {
   'peek-cover': PeekCover,
@@ -16,6 +16,8 @@ export const ILLUSTRATIONS: Record<IllustrationId, () => JSX.Element> = {
   'fold-slide': FoldSlide,
   'fold-bad-throw': FoldBadThrow,
   'table-order': TableOrder,
+  'table-order-preflop': TableOrderPreflop,
+  'table-order-flop': TableOrderFlop,
   'chips-one-motion': ChipsOneMotion,
   'chips-string-bet': ChipsStringBet,
   'chips-single-big': ChipsSingleBig,

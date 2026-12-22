@@ -10,6 +10,8 @@ export type IllustrationId =
   | 'fold-slide'
   | 'fold-bad-throw'
   | 'table-order'
+  | 'table-order-preflop'
+  | 'table-order-flop'
   | 'chips-one-motion'
   | 'chips-string-bet'
   | 'chips-single-big'
