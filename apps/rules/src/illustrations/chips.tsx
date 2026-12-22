@@ -16,18 +16,20 @@ export function ChipsOneMotion() {
   );
 }
 
+// Both trips land in the same bet spot; the hand is back at the player's stack for the second one.
 export function ChipsStringBet() {
   const { t } = useI18n();
   return (
     <Frame h={240}>
-      <ChipStack x={124} y={92} count={3} color={CHIP.red} />
-      <ChipStack x={204} y={134} count={3} color={CHIP.red} />
-      <ChipStack x={58} y={214} count={4} color={CHIP.red} />
-      <Arrow d="M70 176 C76 130 92 104 106 92" from={[96, 104]} to={[108, 90]} />
-      <Arrow d="M84 196 C124 186 160 170 184 150" from={[170, 162]} to={[186, 148]} />
-      <Hand side="right" pose="push" x={214} y={196} angle={-6} size={1.25} />
-      <Label x={54} y={120}>{t('illus.text.first')}</Label>
-      <Label x={126} y={208}>{t('illus.text.second')}</Label>
+      <ellipse cx="176" cy="88" rx="50" ry="22" fill="none" stroke="var(--muted)" strokeWidth={DETAIL} strokeDasharray="5 5" />
+      <ChipStack x={176} y={96} count={3} color={CHIP.red} />
+      <ChipStack x={52} y={214} count={4} color={CHIP.red} />
+      <Arrow d="M56 168 C62 118 96 86 140 80" from={[120, 82]} to={[144, 79]} dashed />
+      <ChipStack x={124} y={162} count={2} color={CHIP.red} />
+      <Hand side="right" pose="push" x={106} y={216} angle={22} size={1.25} />
+      <Arrow d="M148 146 C160 136 168 126 172 114" from={[168, 124]} to={[174, 110]} />
+      <Label x={52} y={104}>{t('illus.text.first')}</Label>
+      <Label x={186} y={140} anchor="start">{t('illus.text.second')}</Label>
     </Frame>
   );
 }

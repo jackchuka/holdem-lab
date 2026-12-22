@@ -11,12 +11,14 @@ export function PeekCover() {
   );
 }
 
+// The right thumb tip sits in the gap under the peeled corner, lifting it.
 export function PeekCorner() {
   return (
     <Frame h={220}>
-      <CardBack x={150} y={104} w={76} peel={26} index={{ rank: 'A', suit: '♠', color: 'var(--suit-s)' }} />
-      <Hand side="left" pose="cover" x={78} y={142} angle={58} size={1.4} />
-      <Hand side="right" pose="push" x={219} y={136} angle={-20} size={1.4} />
+      <CardBack x={136} y={110} angle={-7} w={72} />
+      <CardBack x={150} y={104} w={72} peel={40} index={{ rank: 'A', suit: '♠', color: 'var(--suit-s)' }} />
+      <Hand side="left" pose="cover" x={74} y={146} angle={58} size={1.4} />
+      <Hand side="right" pose="push" x={209} y={144} angle={10} size={1.4} />
     </Frame>
   );
 }

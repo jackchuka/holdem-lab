@@ -287,7 +287,7 @@ export function CardBack({ x, y, angle = 0, w = CARD_W, shadow = true, peel, ind
   const p = peel ?? 0;
   const a: Pt = [hw, hh - p];
   const b: Pt = [hw - p, hh];
-  const c: Pt = [hw - p * 0.9, hh - p * 0.9];
+  const c: Pt = [hw - p, hh - p];
   return (
     <g>
       {shadow && !peel && <CardShadow x={x} y={y} angle={angle} w={w} />}
@@ -316,11 +316,11 @@ export function CardBack({ x, y, angle = 0, w = CARD_W, shadow = true, peel, ind
               strokeWidth={LINE / s}
             />
             {index && (
-              <g fill={index.color} fontWeight="800" textAnchor="middle" transform={`translate(${c[0] + p * 0.28} ${c[1] + p * 0.28}) rotate(-45)`}>
-                <text y={-1} fontSize={p * 0.42}>
+              <g fill={index.color} fontWeight="800" textAnchor="middle" transform={`translate(${c[0]} ${c[1]})`}>
+                <text x={p * 0.25} y={p * 0.47} fontSize={p * 0.46}>
                   {index.rank}
                 </text>
-                <text y={p * 0.3} fontSize={p * 0.32}>
+                <text x={p * 0.52} y={p * 0.33} fontSize={p * 0.27}>
                   {index.suit}
                 </text>
               </g>
@@ -339,9 +339,9 @@ export function CardFace({ card, x, y, angle = 0, w = CARD_W, shadow = true }: {
     <g>
       {shadow && <CardShadow x={x} y={y} angle={angle} w={w} />}
       <g transform={`translate(${x} ${y}) rotate(${angle}) scale(${s}) translate(-30 -42)`} className="illus-card">
-        <foreignObject width="60" height="84">
+        <svg width="60" height="84" viewBox="0 0 60 84">
           <PlayingCard card={c} />
-        </foreignObject>
+        </svg>
         <rect x="1" y="1" width="58" height="82" rx="7" fill="none" stroke={INK} strokeWidth={LINE / s} />
       </g>
     </g>
