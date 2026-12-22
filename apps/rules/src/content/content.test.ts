@@ -13,6 +13,7 @@ import {
   uncoveredLessons,
 } from './checks';
 import { PRACTICES, QUIZZES, SECTIONS, lessonById } from './index';
+import { replay } from '../practice/script';
 import { tx } from './text';
 import type { Practice, Quiz, Section } from './types';
 
@@ -45,6 +46,28 @@ describe('content', () => {
 
   it('card strings parse', () => {
     expect(cardProblems(SECTIONS, QUIZZES, PRACTICES)).toEqual([]);
+  });
+
+  it('every practice replays cleanly', () => {
+    expect(PRACTICES.map((p) => p.id)).toEqual(['basic-hand', 'tournament-hand']);
+    for (const p of PRACTICES) {
+      const frames = replay(p.script);
+      const start = p.script.seats.reduce((a, x) => a + x.stack, 0);
+      const end = frames[frames.length - 1].showdown!.stacks.reduce((a, b) => a + b, 0);
+      expect(end, p.id).toBe(start);
+      expect(frames.some((f) => f.legal), p.id).toBe(true);
+    }
+  });
+
+  it('the tournament hand has a BB ante, a short all-in call and two pots with different winners', () => {
+    const p = PRACTICES.find((x) => x.id === 'tournament-hand')!;
+    expect(p.script.bbAnte).toBeGreaterThan(0);
+    const frames = replay(p.script);
+    const shortCall = frames.some((f) => f.event?.kind === 'act' && f.event.action.type === 'call' && f.state.allIn[f.event.seat]);
+    expect(shortCall).toBe(true);
+    const awards = frames[frames.length - 1].showdown!.awards;
+    expect(awards).toHaveLength(2);
+    expect(awards[0].winners).not.toEqual(awards[1].winners);
   });
 
   it('choice answers are in range', () => {
@@ -140,6 +163,19 @@ describe('checks can fail', () => {
     ]);
     const p = { id: 'p', title: t('p'), script: {} } as unknown as Practice;
     expect(idProblems([], [], [p, p])).toEqual(['duplicate practice id: p']);
+  });
+
+  it('reports a practice id that a quiz already uses, since both share the saved scores', () => {
+    const p = { id: 'basics', title: t('p'), script: {} } as unknown as Practice;
+    expect(idProblems([], [quiz()], [p])).toEqual(['duplicate quiz or practice id: basics']);
+  });
+
+  it('reports a practice card dealt twice across seats and the board', () => {
+    const script = (holes: (string | null)[], board: string) =>
+      ({ id: 'p', title: t('p'), script: { holes, events: [{ kind: 'deal', cards: board }] } }) as unknown as Practice;
+    expect(cardProblems([], [], [script(['As Kd', 'Qs Qc', null], '2c 3c 4c')])).toEqual([]);
+    expect(cardProblems([], [], [script(['As Kd', 'As Qc'], '2c 3c 4c')])).toEqual(['practice p: duplicate card in "As Qc"']);
+    expect(cardProblems([], [], [script(['As Kd', 'Qs Qc'], '2c Kd 4c')])).toEqual(['practice p: duplicate card in "2c Kd 4c"']);
   });
 
   it('reports a question with an unknown lesson', () => {

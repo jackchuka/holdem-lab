@@ -2,10 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { HomeLink } from '@holdem-lab/ui';
 import { SettingsPanel } from './components/SettingsPanel';
 import { Sheet } from './components/Sheet';
-import { QUIZZES, SECTIONS } from './content';
+import { PRACTICES, QUIZZES, SECTIONS } from './content';
 import { I18nProvider, createTranslator } from './i18n/i18n';
 import { emptyProgress, loadProgress, markRead, recordQuiz, saveProgress } from './progress';
 import { loadSettings, saveSettings } from './settings';
+import { PracticeRunner } from './screens/PracticeRunner';
 import { QuizRunner } from './screens/QuizRunner';
 import { Reader } from './screens/Reader';
 import { Toc } from './screens/Toc';
@@ -48,6 +49,7 @@ export function App() {
           {route.page === 'toc' && <Toc progress={progress} go={go} />}
           {route.page === 'quiz' && <QuizScreen route={route} onFinish={onFinish} go={go} />}
           {route.page === 'read' && <ReadScreen route={route} onRead={onRead} go={go} />}
+          {route.page === 'practice' && <PracticeScreen route={route} onFinish={onFinish} go={go} />}
         </main>
       </div>
       {sheet && (
@@ -70,4 +72,10 @@ function QuizScreen({ route, onFinish, go }: { route: Extract<Route, { page: 'qu
   const quiz = QUIZZES.find((q) => q.id === route.quiz);
   if (!quiz) return null;
   return <QuizRunner key={quiz.id} quiz={quiz} onFinish={(c, t) => onFinish(quiz.id, c, t)} go={go} />;
+}
+
+function PracticeScreen({ route, onFinish, go }: { route: Extract<Route, { page: 'practice' }>; onFinish: (id: string, correct: number, total: number) => void; go: (r: Route) => void }) {
+  const practice = PRACTICES.find((p) => p.id === route.practice);
+  if (!practice) return null;
+  return <PracticeRunner key={practice.id} practice={practice} onFinish={(c, t) => onFinish(practice.id, c, t)} go={go} />;
 }

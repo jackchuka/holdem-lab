@@ -15,16 +15,16 @@ const SHADOW_OFFSET = [3, 4] as const;
 
 export const FONT = "-apple-system, system-ui, 'Hiragino Sans', sans-serif";
 
-export function Frame({ h, children }: { h: number; children: ReactNode }) {
+export function Frame({ h, w = 320, children }: { h: number; w?: number; children: ReactNode }) {
   const clip = useId();
   return (
-    <svg viewBox={`0 0 320 ${h}`} aria-hidden="true" focusable="false" fontFamily={FONT} strokeLinecap="round" strokeLinejoin="round">
+    <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true" focusable="false" fontFamily={FONT} strokeLinecap="round" strokeLinejoin="round">
       <clipPath id={clip}>
-        <rect x="1" y="1" width="318" height={h - 2} rx="14" />
+        <rect x="1" y="1" width={w - 2} height={h - 2} rx="14" />
       </clipPath>
-      <rect x="1" y="1" width="318" height={h - 2} rx="14" fill="var(--surface)" />
+      <rect x="1" y="1" width={w - 2} height={h - 2} rx="14" fill="var(--surface)" />
       <g clipPath={`url(#${clip})`}>{children}</g>
-      <rect x="1" y="1" width="318" height={h - 2} rx="14" fill="none" stroke="var(--btn-border)" strokeWidth="1.5" />
+      <rect x="1" y="1" width={w - 2} height={h - 2} rx="14" fill="none" stroke="var(--btn-border)" strokeWidth="1.5" />
     </svg>
   );
 }

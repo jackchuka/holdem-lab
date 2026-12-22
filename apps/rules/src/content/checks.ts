@@ -29,7 +29,10 @@ export function idProblems(sections: Section[], quizzes: Quiz[], practices: Prac
     ['question', quizzes.flatMap((q) => q.questions.map((x) => x.id))],
     ['practice', practices.map((p) => p.id)],
   ];
-  return groups.flatMap(([name, ids]) => duplicates(ids).map((id) => `duplicate ${name} id: ${id}`));
+  // Quizzes and practice hands keep their scores under one map in progress, keyed by id.
+  const quizIds = new Set<string>(quizzes.map((q) => q.id));
+  const shared = practices.filter((p) => quizIds.has(p.id)).map((p) => `duplicate quiz or practice id: ${p.id}`);
+  return [...groups.flatMap(([name, ids]) => duplicates(ids).map((id) => `duplicate ${name} id: ${id}`)), ...shared];
 }
 
 export function lessonRefProblems(quizzes: Quiz[], lessonById: Lookup): string[] {
@@ -76,13 +79,13 @@ export function cardProblems(sections: Section[], quizzes: Quiz[], practices: Pr
     ),
   );
   const questions = quizzes.flatMap((q) => q.questions.flatMap(questionCardProblems));
-  const scripts = practices.flatMap((p) => [
-    ...p.script.holes.flatMap((h, i) => (h === null ? [] : cardGroupProblems(`practice ${p.id} hole ${i}`, h))),
-    ...cardGroupProblems(
-      `practice ${p.id} board`,
+  const scripts = practices.flatMap((p) =>
+    cardGroupProblems(
+      `practice ${p.id}`,
+      ...p.script.holes.map((h) => h ?? undefined),
       ...p.script.events.flatMap((e) => (e.kind === 'deal' ? [e.cards] : [])),
     ),
-  ]);
+  );
   return [...blocks, ...questions, ...scripts];
 }
 
