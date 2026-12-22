@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useChime, useWakeLock } from '../alerts';
 import { elapsedAt, positionAt, type ClockState } from '../clock';
 import { useI18n } from '../i18n/i18n';
 import { decodeShare } from '../share';
 import { useNow } from '../useNow';
 import { ClockFace } from './ClockFace';
+import { Sheet } from './Sheet';
+import { StructureList } from './StructureList';
 
 type Loaded = { state: ClockState; readAt: string } | 'error';
 
@@ -15,6 +17,8 @@ export function Participant({ token, now, sound = true }: { token: string; now?:
   const tick = useNow();
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [unlocked, setUnlocked] = useState(false);
+  const [showList, setShowList] = useState(false);
+  const closeList = useCallback(() => setShowList(false), []);
   const at = now ?? tick;
   const index = loaded && loaded !== 'error' ? positionAt(loaded.state.structure, elapsedAt(loaded.state, at)).index : -1;
   const chime = useChime(index, sound);
@@ -42,6 +46,9 @@ export function Participant({ token, now, sound = true }: { token: string; now?:
           {t('participant.revision', { n: loaded.state.revision })} · {t('participant.readAt', { time: loaded.readAt })}
         </div>
         <div>{t('participant.rescanHint')}</div>
+        <button className="btn" onClick={() => setShowList(true)}>
+          {t('ctl.structure')}
+        </button>
         {sound && !unlocked && (
           <button
             className="btn"
@@ -54,6 +61,11 @@ export function Participant({ token, now, sound = true }: { token: string; now?:
           </button>
         )}
       </div>
+      {showList && (
+        <Sheet label={t('ctl.structure')} onClose={closeList}>
+          <StructureList clock={loaded.state} now={at} />
+        </Sheet>
+      )}
     </div>
   );
 }

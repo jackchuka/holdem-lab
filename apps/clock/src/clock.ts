@@ -129,6 +129,16 @@ export function startNow(s: ClockState, now: number): ClockState {
   return startsAt(s, now) === null ? s : rebase(s, now, { elapsedMs: 0, running: true })
 }
 
+// Pausing shifts every later start, so a paused clock projects from now as if resumed this instant.
+export function itemStarts(s: ClockState, now: number): number[] {
+  let at = (s.running ? s.anchorAt : now) - s.elapsedMs
+  return s.structure.levels.map((item) => {
+    const start = at
+    at += durationOf(item)
+    return start
+  })
+}
+
 export function nextTime(hhmm: string, now: number): number | null {
   const m = /^(\d{1,2}):(\d{2})$/.exec(hhmm)
   if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) return null
