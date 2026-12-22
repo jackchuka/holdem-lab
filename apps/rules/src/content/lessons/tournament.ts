@@ -1,10 +1,9 @@
-import type { Block, IllustrationId, Lesson } from '../types';
+import type { Block, Lesson } from '../types';
 
 const h = (ja: string, en: string): Block => ({ kind: 'heading', text: { ja, en } });
 const p = (ja: string, en: string): Block => ({ kind: 'paragraph', text: { ja, en } });
 const note = (ja: string, en: string): Block => ({ kind: 'callout', text: { ja, en } });
 const cards = (c: string, ja: string, en: string): Block => ({ kind: 'cards', cards: c, caption: { ja, en } });
-const pic = (id: IllustrationId, ja: string, en: string): Block => ({ kind: 'illustration', id, caption: { ja, en } });
 
 export const CLOCK_SCREEN: Extract<Block, { kind: 'image' }> = {
   kind: 'image',
@@ -149,98 +148,4 @@ const blindsGoUp: Lesson = {
   ],
 };
 
-const allIn: Lesson = {
-  id: 'all-in',
-  title: { ja: 'オールイン', en: 'All-in' },
-  blocks: [
-    p(
-      '持っているチップを全部賭けることを、オールインといいます。自分の番なら、ベットやレイズやコールの代わりに、基本的にいつでもオールインできます。',
-      'Betting every chip you have is called going all-in. On your turn, you can usually go all-in instead of betting, raising or calling.',
-    ),
-    p(
-      '「オールイン」と声に出して言えば、チップの額を数えて言わなくてもかまいません。',
-      'Just say "all-in". You do not need to count out the amount first.',
-    ),
-    p(
-      'オールインした人は、そのハンドではもうアクションしません。チップを足すことも降りることもなく、最後まで残ります。',
-      'Once you are all-in, you take no more actions in that hand. You cannot add chips or fold; you simply stay in until the end.',
-    ),
-    h('コールに足りないとき', 'When you cannot cover the bet'),
-    p(
-      '賭けられている額に手持ちのチップが足りなくても、残りを全部出せば、オールインでコールできます。',
-      'Even if you have fewer chips than the bet, you can still call by putting in everything you have. That is an all-in call.',
-    ),
-    p(
-      'ただし、勝ってもらえるのは自分が賭けた額までです。相手1人につき、自分が賭けた額と同じだけをもらえます。',
-      'But you can only win as much as you put in: from each opponent, the same amount you bet yourself.',
-    ),
-    h('例', 'Example'),
-    p(
-      'わかりやすくするため、ブラインドは考えないことにします。プレイヤー1が 1000 をベットしました。プレイヤー2のチップは 300 しかありませんが、300 を全部出して、オールインでコールしました。',
-      'To keep it simple, ignore the blinds. Player 1 bets 1000. Player 2 has only 300, but puts in all 300 and calls all-in.',
-    ),
-    cards('Qd 8s 6h 3c 2d', 'ボード', 'Board'),
-    cards('Ah Ks', 'プレイヤー1の手札', "Player 1's hole cards"),
-    cards('Tc Td', 'プレイヤー2の手札。オールインしている', "Player 2's hole cards. Player 2 is all-in"),
-    p(
-      'プレイヤー2が 10 のワンペアで勝ちました。プレイヤー2がもらえるのは、自分の 300 と、プレイヤー1の 1000 のうちの 300 で、合わせて 600 です。プレイヤー1の残りの 700 は、プレイヤー1に戻ります。',
-      "Player 2 wins with a pair of tens. Player 2 gets their own 300 plus 300 of player 1's 1000, for 600 in total. The other 700 goes back to player 1.",
-    ),
-    note(
-      'オールインした人がいて、もう誰も賭けられなくなったら、残っている全員が手札を表にしてから、残りのボードを配ります。',
-      'When someone is all-in and no more betting can happen, everyone still in turns their cards face up, and then the rest of the board is dealt.',
-    ),
-  ],
-};
-
-const sidePots: Lesson = {
-  id: 'side-pots',
-  title: { ja: 'サイドポット', en: 'Side pots' },
-  blocks: [
-    p(
-      'オールインした人がいて、ほかの人がそれより多く賭けたときは、ポットを2つに分けます。',
-      'When one player is all-in and others bet more than that, the pot is split in two.',
-    ),
-    p(
-      '全員が参加できるポットをメインポット、オールインした人が参加できないポットをサイドポットといいます。',
-      'The pot everyone can win is the main pot. The pot the all-in player cannot win is the side pot.',
-    ),
-    h('例', 'Example'),
-    p(
-      '3人が勝負しています。A はチップが 100 しかなく、100 でオールインしました。B と C は 300 ずつ賭けました。',
-      'Three players are in the hand. A has only 100 and goes all-in for 100. B and C each put in 300.',
-    ),
-    pic(
-      'side-pot',
-      'A のオールインの額で線を引いて、ポットを2つに分ける',
-      "Draw a line at A's all-in amount and split the pot in two",
-    ),
-    p(
-      'メインポット：A の 100 に合わせて、3人から 100 ずつ集めた 300 です。A、B、C の3人で争います。',
-      "Main pot: 100 from each of the three players, matching A's 100, for 300. A, B and C can all win it.",
-    ),
-    p(
-      'サイドポット：B と C が 100 を超えて賭けた 200 ずつを集めた 400 です。A は参加できず、B と C の2人で争います。',
-      'Side pot: the 200 each that B and C bet beyond 100, for 400. A cannot win it; only B and C play for it.',
-    ),
-    h('ショーダウンでは', 'At showdown'),
-    p(
-      'メインポットは、3人の中で一番強い役の人がもらいます。サイドポットは、B と C のうち強い役の人がもらいます。',
-      'The main pot goes to the best hand of the three. The side pot goes to the better hand of B and C.',
-    ),
-    p(
-      '例えば B の役が一番強ければ、B がメインポットとサイドポットの両方をもらい、合わせて 700 になります。',
-      'For example, if B has the best hand, B wins both pots, 700 in total.',
-    ),
-    note(
-      'A が一番強い役でも、もらえるのはメインポットだけです。前のレッスンのとおり、オールインした人は自分が賭けた額までしかもらえません。',
-      'Even with the best hand, A wins only the main pot. As in the last lesson, an all-in player can only win up to what they put in.',
-    ),
-    note(
-      'オールインした人が2人以上いると、サイドポットが2つ以上になることもあります。分け方の考え方は同じです。',
-      'With two or more all-in players there can be more than one side pot. They are split the same way.',
-    ),
-  ],
-};
-
-export const TOURNAMENT: Lesson[] = [howTournamentsWork, blindsGoUp, allIn, sidePots];
+export const TOURNAMENT: Lesson[] = [howTournamentsWork, blindsGoUp];

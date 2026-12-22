@@ -85,7 +85,7 @@ describe('content', () => {
     expect(bare).toEqual([]);
   });
 
-  it('basics has the eight lessons in order', () => {
+  it('basics has the ten lessons in order', () => {
     expect(SECTIONS[0].lessons.map((l) => l.id)).toEqual([
       'cards',
       'hand-rankings',
@@ -93,13 +93,15 @@ describe('content', () => {
       'ties',
       'hand-flow',
       'your-turn',
+      'all-in',
+      'side-pots',
       'handling-cards',
       'table-manners',
     ]);
   });
 
-  it('tournament has the four lessons in order', () => {
-    expect(SECTIONS[1].lessons.map((l) => l.id)).toEqual(['how-tournaments-work', 'blinds-go-up', 'all-in', 'side-pots']);
+  it('tournament has the two lessons in order', () => {
+    expect(SECTIONS[1].lessons.map((l) => l.id)).toEqual(['how-tournaments-work', 'blinds-go-up']);
   });
 
   it('every lesson is covered by a question', () => {
@@ -125,13 +127,13 @@ describe('content', () => {
 
   it('the quizzes have the planned number of questions', () => {
     const size = (id: string) => QUIZZES.find((q) => q.id === id)!.questions.length;
-    expect(size('basics')).toBeGreaterThanOrEqual(12);
-    expect(size('basics')).toBeLessThanOrEqual(16);
-    expect(size('tournament')).toBeGreaterThanOrEqual(6);
-    expect(size('tournament')).toBeLessThanOrEqual(8);
+    expect(size('basics')).toBeGreaterThanOrEqual(16);
+    expect(size('basics')).toBeLessThanOrEqual(20);
+    expect(size('tournament')).toBeGreaterThanOrEqual(4);
+    expect(size('tournament')).toBeLessThanOrEqual(6);
   });
 
-  it('player 2 wins the hands the tournament lessons describe', () => {
+  it('player 2 wins the example hands with a board and two players', () => {
     for (const id of ['how-tournaments-work', 'all-in']) {
       const [board, p1, p2] = lessonById(id)!.lesson.blocks.flatMap((b) => (b.kind === 'cards' ? [b.cards] : []));
       const rank = (hole: string) => evaluate(parseCards(`${hole} ${board}`));

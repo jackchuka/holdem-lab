@@ -12,7 +12,7 @@ async function readCards(page: Page) {
 test('reads a lesson to the end and marks it read in the table of contents', async ({ page }) => {
   await readCards(page);
   await expect(page.getByRole('button', { name: /カードの基本/ }).locator('.mark')).toHaveText('✓');
-  await expect(page.getByText('1 / 8 読んだ')).toBeVisible();
+  await expect(page.getByText('1 / 10 読んだ')).toBeVisible();
 });
 
 test('solves the basics quiz to the end and shows the score', async ({ page }) => {
@@ -54,11 +54,11 @@ test('plays the basic practice hand through to the result', async ({ page }) => 
 
 test('clears the read marks with 最初からやり直す', async ({ page }) => {
   await readCards(page);
-  await expect(page.getByText('1 / 8 読んだ')).toBeVisible();
+  await expect(page.getByText('1 / 10 読んだ')).toBeVisible();
   await page.getByRole('button', { name: '設定' }).click();
   await page.getByRole('button', { name: '最初からやり直す' }).click();
   await page.getByRole('button', { name: '閉じる' }).click();
-  await expect(page.getByText('0 / 8 読んだ')).toBeVisible();
+  await expect(page.getByText('0 / 10 読んだ')).toBeVisible();
   await expect(page.locator('.toc-item .mark', { hasText: '✓' })).toHaveCount(0);
 });
 
