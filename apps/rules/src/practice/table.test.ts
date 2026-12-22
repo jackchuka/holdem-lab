@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { IllegalAction, apply, deal, legalActions, pots, startHand, type TableState } from './table';
+import { IllegalAction, apply, deal, legalActions, pots, raiseBlock, startHand, type TableState } from './table';
 import type { Action } from './script';
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
@@ -29,6 +29,7 @@ const flop = (stacks: number[]): TableState => ({
   street: 'flop',
   currentBet: 0,
   lastRaise: 0,
+  shortRaises: 0,
   board: 'Kc 7d 2s',
   button: 0,
   bb: 100,
@@ -57,6 +58,11 @@ describe('startHand', () => {
     expect(s.currentBet).toBe(100);
     expect(pots(s)).toEqual([{ amount: 250, eligible: [0, 1, 2] }]);
     expect(s.antes).toEqual([0, 0, 100]);
+  });
+
+  it('a big blind short of the ante pays the blind first, then what is left as ante', () => {
+    const s = startHand({ stacks: [1000, 1000, 150], button: 0, sb: 50, bb: 100, bbAnte: 100 });
+    expect([s.committed[2], s.antes[2], s.stacks[2], s.allIn[2]]).toEqual([100, 50, 0, true]);
   });
 });
 
@@ -94,7 +100,60 @@ describe('legalActions', () => {
   });
 });
 
+describe('short all-in raises', () => {
+  // On the flop, seat 1 (A) acts first, then seat 2 (B), then seat 0 (C).
+  it('do not reopen the betting for a player who already acted', () => {
+    const s = run(flop([1000, 1000, 150]), [
+      [1, { type: 'bet', to: 100 }],
+      [2, { type: 'all-in' }],
+      [0, { type: 'call' }],
+    ]);
+    expect(s.toAct).toBe(1);
+    expect(legalActions(s)).toMatchObject({ raise: null, call: 50, allIn: null });
+    expect(raiseBlock(s)).toBe('acted');
+    expect(() => apply(s, 1, { type: 'raise', to: 400 })).toThrow(IllegalAction);
+    expect(() => apply(s, 1, { type: 'all-in' })).toThrow(IllegalAction);
+    expect(apply(s, 1, { type: 'call' }).toAct).toBe(-1);
+  });
+
+  it('still let a player who has not acted raise', () => {
+    const s = run(flop([1000, 1000, 150]), [
+      [1, { type: 'bet', to: 100 }],
+      [2, { type: 'all-in' }],
+    ]);
+    expect(s.toAct).toBe(0);
+    expect(legalActions(s).raise).toEqual({ min: 250, max: 1000 });
+  });
+
+  it('reopen the betting once they add up to a full raise', () => {
+    const s = run(flop([1000, 1000, 150, 210]), [
+      [1, { type: 'bet', to: 100 }],
+      [2, { type: 'all-in' }],
+      [3, { type: 'all-in' }],
+      [0, { type: 'call' }],
+    ]);
+    expect(s.toAct).toBe(1);
+    expect(legalActions(s).raise).toEqual({ min: 310, max: 1000 });
+  });
+});
+
 describe('apply', () => {
+  it('offers no raise when everyone else is all-in', () => {
+    const s = run(startHand({ stacks: [1000, 300], button: 0, sb: 50, bb: 100 }), [
+      [0, { type: 'call' }],
+      [1, { type: 'all-in' }],
+    ]);
+    expect(s.toAct).toBe(0);
+    expect(legalActions(s)).toMatchObject({ raise: null, call: 200, allIn: null });
+    expect(raiseBlock(s)).toBe('alone');
+    expect(() => apply(s, 0, { type: 'raise', to: 1000 })).toThrow(IllegalAction);
+  });
+
+  it('rejects a bet while facing a bet and a raise with nothing bet, even for the whole stack', () => {
+    expect(() => apply(four(), 3, { type: 'bet', to: 5000 })).toThrow(IllegalAction);
+    expect(() => apply(flop([1000, 1000, 1000]), 1, { type: 'raise', to: 1000 })).toThrow(IllegalAction);
+  });
+
   it('rejects a raise below the minimum', () => {
     const s = run(four(), [[3, { type: 'raise', to: 300 }]]);
     expect(() => apply(s, 0, { type: 'raise', to: 400 })).toThrow(IllegalAction);

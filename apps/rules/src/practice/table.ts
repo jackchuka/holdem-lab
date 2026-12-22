@@ -4,7 +4,7 @@ import type { Action } from './script';
 export type Street = 'preflop' | 'flop' | 'turn' | 'river';
 
 // `committed` is this street, `contributed` the whole hand (antes included), `antes` the ante part of it.
-// `toAct` is -1 when the betting round is over.
+// `toAct` is -1 when the betting round is over. `shortRaises` adds up the short all-in raises since the last full one.
 export type TableState = {
   stacks: number[];
   committed: number[];
@@ -17,6 +17,7 @@ export type TableState = {
   street: Street;
   currentBet: number;
   lastRaise: number;
+  shortRaises: number;
   board: string;
   button: number;
   bb: number;
@@ -28,8 +29,10 @@ export type Legal = {
   call: number | null;
   bet: { min: number; max: number } | null;
   raise: { min: number; max: number } | null;
-  allIn: number;
+  allIn: number | null;
 };
+
+export type RaiseBlock = 'acted' | 'alone' | 'short';
 
 export type Pot = { amount: number; eligible: number[] };
 
@@ -98,6 +101,7 @@ export function startHand({ stacks, button, sb, bb, bbAnte = 0 }: { stacks: numb
     street: 'preflop',
     currentBet: bb,
     lastRaise: bb,
+    shortRaises: 0,
     board: '',
     button,
     bb,
@@ -116,19 +120,32 @@ export function startHand({ stacks, button, sb, bb, bbAnte = 0 }: { stacks: numb
   return s;
 }
 
+export const minRaiseTo = (s: TableState) => s.currentBet + Math.max(s.lastRaise, s.bb);
+
+// Why the player to act may not put in more than a call, if they may not.
+// TDA Rule 43: a short all-in raise does not reopen the betting for players who have already acted.
+export function raiseBlock(s: TableState): RaiseBlock | null {
+  const i = s.toAct;
+  if (!seats(s).some((j) => j !== i && canAct(s, j))) return 'alone';
+  if (s.acted[i] && s.currentBet > 0) return 'acted';
+  const max = s.committed[i] + s.stacks[i];
+  return max < (s.currentBet === 0 ? s.bb : minRaiseTo(s)) ? 'short' : null;
+}
+
 export function legalActions(s: TableState): Legal {
   const i = s.toAct;
   const stack = s.stacks[i];
   const max = s.committed[i] + stack;
   const owed = s.currentBet - s.committed[i];
-  const minRaise = s.currentBet + Math.max(s.lastRaise, s.bb);
+  const block = raiseBlock(s);
+  const open = block === null;
   return {
     fold: true,
     check: owed <= 0,
     call: owed > 0 ? Math.min(owed, stack) : null,
-    bet: s.currentBet === 0 && max >= s.bb ? { min: s.bb, max } : null,
-    raise: s.currentBet > 0 && max >= minRaise ? { min: minRaise, max } : null,
-    allIn: stack,
+    bet: s.currentBet === 0 && open ? { min: s.bb, max } : null,
+    raise: s.currentBet > 0 && open ? { min: minRaiseTo(s), max } : null,
+    allIn: max <= s.currentBet || open || block === 'short' ? stack : null,
   };
 }
 
@@ -137,10 +154,18 @@ function raiseTo(s: TableState, seat: number, to: number): void {
   const increase = to - s.currentBet;
   put(s, seat, to - s.committed[seat]);
   if (increase <= 0) return;
-  // A full bet or raise reopens the betting; a short all-in raise only asks the others to match it.
-  if (increase >= Math.max(s.lastRaise, s.bb) || s.currentBet === 0) {
+  // A full bet or raise reopens the betting. Short all-in raises only reopen it once they add up to a full raise.
+  const full = Math.max(s.lastRaise, s.bb);
+  if (s.currentBet === 0 || increase >= full) {
     s.lastRaise = increase;
+    s.shortRaises = 0;
     for (const i of seats(s)) if (i !== seat) s.acted[i] = false;
+  } else {
+    s.shortRaises += increase;
+    if (s.shortRaises >= full) {
+      s.shortRaises = 0;
+      for (const i of seats(s)) if (i !== seat) s.acted[i] = false;
+    }
   }
   s.currentBet = to;
 }
@@ -163,7 +188,11 @@ export function apply(state: TableState, seat: number, a: Action): TableState {
       break;
     case 'bet':
     case 'raise': {
+      if (a.type === 'bet' && s.currentBet > 0) throw new IllegalAction('cannot bet facing a bet; raise instead');
+      if (a.type === 'raise' && s.currentBet === 0) throw new IllegalAction('nothing to raise; bet instead');
       const range = a.type === 'bet' ? legal.bet : legal.raise;
+      const block = raiseBlock(state);
+      if (block === 'acted' || block === 'alone') throw new IllegalAction(`cannot ${a.type} now (${block})`);
       if (a.to === max && a.to > s.currentBet) raiseTo(s, seat, a.to);
       else if (!range) throw new IllegalAction(`cannot ${a.type} now`);
       else if (a.to < range.min || a.to > range.max) throw new IllegalAction(`${a.type} to ${a.to} is outside ${range.min}-${range.max}`);
@@ -171,6 +200,7 @@ export function apply(state: TableState, seat: number, a: Action): TableState {
       break;
     }
     case 'all-in':
+      if (legal.allIn === null) throw new IllegalAction('an all-in here would be a raise, which is not allowed');
       if (max > s.currentBet) raiseTo(s, seat, max);
       else put(s, seat, s.stacks[seat]);
       break;
@@ -196,6 +226,7 @@ export function deal(state: TableState, cards: string): TableState {
   s.acted = s.acted.map(() => false);
   s.currentBet = 0;
   s.lastRaise = 0;
+  s.shortRaises = 0;
   s.toAct = nextToAct(s, s.button);
   return s;
 }

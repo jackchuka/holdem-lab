@@ -6,7 +6,7 @@ import type { Practice } from '../content/types';
 import { useI18n, type Translator } from '../i18n/i18n';
 import { PracticeTable } from '../illustrations/practice-table';
 import { replay, type Action, type Frame, type HandScript } from '../practice/script';
-import { live, type Legal, type TableState } from '../practice/table';
+import { live, minRaiseTo, raiseBlock, type Legal, type TableState } from '../practice/table';
 import { categoryWithRoyal, handName } from '../quiz/grade';
 import type { Route } from '../route';
 
@@ -17,10 +17,19 @@ const CHOICES: Choice[] = ['fold', 'check', 'call', 'raise', 'all-in'];
 
 const choiceOf = (a: Action): Choice => (a.type === 'bet' ? 'raise' : a.type);
 
-function refusal(choice: Choice, legal: Legal, state: TableState, { t }: Translator): string | null {
+function raiseRefusal(state: TableState, { t }: Translator): string {
+  const block = raiseBlock(state);
+  if (block === 'acted') return t('practice.noReraise');
+  if (block === 'alone') return t('practice.noRaiseAlone');
+  return state.currentBet === 0 ? t('practice.noBet', { amount: state.bb }) : t('practice.noRaise', { amount: minRaiseTo(state) });
+}
+
+function refusal(choice: Choice, legal: Legal, state: TableState, i18n: Translator): string | null {
+  const { t } = i18n;
   if (choice === 'check' && !legal.check) return t('practice.noCheck', { amount: state.currentBet });
   if (choice === 'call' && legal.call === null) return t('practice.noCall');
-  if (choice === 'raise' && !legal.bet && !legal.raise) return t('practice.noRaise', { amount: state.currentBet + Math.max(state.lastRaise, state.bb) });
+  if (choice === 'raise' && !legal.bet && !legal.raise) return raiseRefusal(state, i18n);
+  if (choice === 'all-in' && legal.allIn === null) return raiseRefusal(state, i18n);
   return null;
 }
 
@@ -155,7 +164,7 @@ export function PracticeRunner({ practice, onFinish, go }: Props) {
   const label = (c: Choice) => {
     if (c === 'call') return legal?.call ? t('practice.btn.callAmount', { amount: legal.call }) : t('practice.btn.call');
     if (c === 'raise') return t(facing ? 'practice.btn.raise' : 'practice.btn.bet');
-    if (c === 'all-in') return t('practice.btn.allIn', { amount: legal?.allIn ?? 0 });
+    if (c === 'all-in') return legal?.allIn == null ? t('practice.btn.allInPlain') : t('practice.btn.allIn', { amount: legal.allIn });
     return t(c === 'fold' ? 'practice.btn.fold' : 'practice.btn.check');
   };
 

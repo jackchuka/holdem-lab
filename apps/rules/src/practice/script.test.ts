@@ -63,6 +63,39 @@ describe('replay', () => {
     expect(frames[frames.length - 1].showdown!.stacks).toEqual([1000, 1000]);
   });
 
+  it('gives the odd chip of a split pot to the first winner left of the button', () => {
+    const script = { ...headsUp(toShowdown, ['Ah Kd', 'As Kc']), sb: 25, bb: 50, bbAnte: 25 };
+    const events = toShowdown.map((e) => (e.kind === 'act' && e.action.type === 'bet' ? { ...e, action: { type: 'bet' as const, to: 50 } } : e));
+    const end = replay({ ...script, events }).at(-1)!.showdown!;
+    expect(end.awards[0].amount).toBe(225);
+    expect(end.stacks).toEqual([1012, 988]);
+  });
+
+  it('pays the main pot to the best hand and splits a tied side pot', () => {
+    const script: HandScript = {
+      seats: [{ name: t('A'), stack: 300 }, { name: t('B'), stack: 1000 }, { name: t('C'), stack: 1000 }],
+      hero: 0,
+      button: 0,
+      sb: 50,
+      bb: 100,
+      holes: ['Ah Ad', 'Kc Kd', 'Kh Ks'],
+      events: [
+        { kind: 'act', seat: 0, action: { type: 'all-in' } },
+        { kind: 'act', seat: 1, action: { type: 'all-in' } },
+        { kind: 'act', seat: 2, action: { type: 'call' } },
+        { kind: 'deal', cards: '2c 7d 9h' },
+        { kind: 'deal', cards: '3s' },
+        { kind: 'deal', cards: 'Jd' },
+      ],
+    };
+    const end = replay(script).at(-1)!.showdown!;
+    expect(end.awards).toEqual([
+      { amount: 900, eligible: [0, 1, 2], winners: [0] },
+      { amount: 1400, eligible: [1, 2], winners: [1, 2] },
+    ]);
+    expect(end.stacks).toEqual([900, 700, 700]);
+  });
+
   it('gives the pot to the last player left without showing cards', () => {
     const frames = replay(headsUp([{ kind: 'act', seat: 0, action: { type: 'fold' } }], ['Ah Kd', null]));
     const end = frames[frames.length - 1].showdown!;
