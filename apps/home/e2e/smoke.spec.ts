@@ -4,7 +4,7 @@ const tab = (page: Page, name: string) => page.getByRole('button', { name, exact
 
 test('swiping follows the tabs and a tab scrolls to its app @mobile', async ({ page }) => {
   await page.goto('/');
-  await expect(tab(page, 'Fortune')).toHaveAttribute('aria-current', 'true');
+  await expect(tab(page, 'Rules')).toHaveAttribute('aria-current', 'true');
   await tab(page, 'Equity').click();
   await expect(page.locator('#app-equity .shot')).toBeInViewport({ ratio: 0.9 });
   await expect(tab(page, 'Equity')).toHaveAttribute('aria-current', 'true');
@@ -12,7 +12,7 @@ test('swiping follows the tabs and a tab scrolls to its app @mobile', async ({ p
   // A swipe starts with a touch on the rail, which hands the tabs back to the scroll position.
   await page.locator('#rail').dispatchEvent('pointerdown');
   await page.locator('#rail').evaluate((el) => el.scrollTo({ left: 0, behavior: 'instant' }));
-  await expect(tab(page, 'Fortune')).toHaveAttribute('aria-current', 'true');
+  await expect(tab(page, 'Rules')).toHaveAttribute('aria-current', 'true');
 });
 
 test('switches the language and remembers it @mobile', async ({ page }) => {
@@ -27,13 +27,13 @@ test('switches the language and remembers it @mobile', async ({ page }) => {
 
 test('shows one app at a time and switches with tabs and arrow keys @desktop', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#app-fortune')).toBeVisible();
+  await expect(page.locator('#app-rules')).toBeVisible();
   await expect(page.locator('#app-equity')).toBeHidden();
-  await expect(page.locator('#app-fortune .lead')).toBeVisible();
+  await expect(page.locator('#app-rules .lead')).toBeVisible();
 
   await tab(page, 'Equity').click();
   await expect(page.locator('#app-equity')).toBeVisible();
-  await expect(page.locator('#app-fortune')).toBeHidden();
+  await expect(page.locator('#app-rules')).toBeHidden();
   await expect(page.locator('#app-equity .open')).toHaveAttribute('href', 'http://localhost:5174/');
 
   await page.keyboard.press('ArrowRight');
