@@ -16,3 +16,5 @@ export function lessonById(id: string): { section: Section; lesson: Lesson } | u
   }
   return undefined;
 }
+
+export type Content = { SECTIONS: Section[]; QUIZZES: Quiz[]; PRACTICES: Practice[] };

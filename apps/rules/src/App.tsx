@@ -3,10 +3,14 @@ import { HomeLink } from '@holdem-lab/ui';
 import { SettingsPanel } from './components/SettingsPanel';
 import { Sheet } from './components/Sheet';
 import { I18nProvider, createTranslator } from './i18n/i18n';
+import { emptyProgress, loadProgress, saveProgress } from './progress';
 import { loadSettings, saveSettings } from './settings';
+import { useRoute } from './useRoute';
 
 export function App() {
   const [settings, setSettings] = useState(loadSettings);
+  const [route] = useRoute();
+  const [progress, setProgress] = useState(loadProgress);
   const [sheet, setSheet] = useState(false);
   const translator = useMemo(() => createTranslator(settings.locale), [settings.locale]);
   const { t } = translator;
@@ -18,6 +22,8 @@ export function App() {
     root.dataset.theme = settings.theme;
     saveSettings(settings);
   }, [settings]);
+
+  useEffect(() => saveProgress(progress), [progress]);
 
   return (
     <I18nProvider value={translator}>
@@ -31,11 +37,11 @@ export function App() {
             ⋯
           </button>
         </header>
-        <main className="main" />
+        <main className="main" data-page={route.page} />
       </div>
       {sheet && (
         <Sheet label={t('settings.title')} onClose={closeSheet}>
-          <SettingsPanel settings={settings} onChange={setSettings} onReset={() => {}} />
+          <SettingsPanel settings={settings} onChange={setSettings} onReset={() => setProgress(emptyProgress())} />
         </Sheet>
       )}
     </I18nProvider>
