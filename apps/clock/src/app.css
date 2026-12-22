@@ -117,7 +117,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .controls .btn { flex: 1; min-height: 56px; font-size: 22px; }
 .controls .main-toggle { flex: 3; }
-.controls.secondary { flex-wrap: nowrap; }
+.controls.secondary { display: grid; grid-template-columns: repeat(2, 1fr); }
 .controls.schedule { align-items: center; flex-wrap: nowrap; }
 .schedule-label { flex: 2; display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted); white-space: nowrap; }
 .schedule-label input { flex: 1; min-width: 0; font: inherit; color: var(--fg); padding: 8px 10px; border-radius: 12px; border: 1px solid var(--btn-border); background: var(--surface); }
@@ -156,6 +156,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .participant .face-next, .participant .face-players { font-size: clamp(18px, min(2.4vw, 3.4vh), 40px); }
   .qr-inline { display: block; }
   .qr-open { display: none; }
+  .controls.secondary { grid-template-columns: repeat(3, 1fr); }
   .qr-inline .qr-code { width: 220px; }
   .qr-inline .qr .muted { display: none; }
   .org-side .controls .btn { min-height: 48px; }
