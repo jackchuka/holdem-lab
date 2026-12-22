@@ -43,7 +43,7 @@ describe('Reader', () => {
       expect(screen.getByText(text)).toBeTruthy();
     }
     expect(document.querySelectorAll('[data-card]')).toHaveLength(5);
-    expect(screen.getByRole('img', { name: 'peek-cover' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: '良い例：伏せた2枚のカードを両手で覆っている' })).toBeTruthy();
   });
 
   it('shows the position in the section', () => {

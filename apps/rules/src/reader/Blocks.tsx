@@ -4,7 +4,7 @@ import { PlayingCard } from '@holdem-lab/ui';
 import type { Locale } from '@holdem-lab/quiz';
 import { tx } from '../content/text';
 import type { Block } from '../content/types';
-import { Illustration } from '../illustrations';
+import { Illustration, VERDICTS } from '../illustrations';
 
 const Cards = ({ cards, size }: { cards: string; size?: 'sm' | 'md' | 'lg' }) => (
   <>
@@ -52,7 +52,7 @@ export function renderBlock(block: Block, locale: Locale, key: number): ReactNod
     case 'illustration':
       return (
         <figure key={key} className="block-illustration">
-          <Illustration id={block.id} />
+          <Illustration id={block.id} verdict={VERDICTS[block.id]} />
           <figcaption>{tx(block.caption, locale)}</figcaption>
         </figure>
       );

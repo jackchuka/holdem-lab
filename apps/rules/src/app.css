@@ -56,7 +56,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hand-row-name { font-size: 18px; font-weight: 700; }
 .hand-row-note { font-size: 16px; color: var(--muted); }
 .callout { background: var(--surface); border: 1px solid var(--btn-border); border-radius: 12px; padding: 12px 14px; font-size: 18px; margin: 14px 0; }
-.illustration { min-height: 120px; border: 1px dashed var(--btn-border); border-radius: 12px; }
+.illus { position: relative; }
+.illus > svg { display: block; width: 100%; height: auto; }
+.illus .illus-card .hl-card { width: 60px; height: 84px; box-shadow: none; }
+.illus-verdict { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 8px; border-radius: 999px; background: var(--panel); border: 2px solid currentColor; font-size: 17px; font-weight: 800; line-height: 1.3; }
+.illus-verdict-mark { font-size: 19px; }
+.illus-verdict--good { color: var(--ok-text); }
+.illus-verdict--bad { color: var(--ng-text); }
 .reader-end { height: 1px; }
 .pager { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0 20px; border-top: 1px solid var(--btn-border); }
 .pager-next { margin-left: auto; font-weight: 700; text-align: right; }
