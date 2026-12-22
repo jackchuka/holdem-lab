@@ -26,6 +26,36 @@ export const fixture: Content = {
     },
     { id: 'tournament', title: t('t'), lessons: [{ id: 'blinds', title: t('b'), blocks: [] }] },
   ],
-  QUIZZES: [{ id: 'basics', title: t('q'), questions: [] }],
+  QUIZZES: [
+    {
+      id: 'basics',
+      title: t('q'),
+      questions: [
+        { id: 'q-compare', lesson: 'hand-rankings', kind: 'compare', a: 'Ah Ad As 2c 5s', b: 'Kc Kd Qs Qh 3c' },
+        {
+          id: 'q-illus',
+          lesson: 'betting',
+          kind: 'choice',
+          prompt: t('Which is right?'),
+          options: [
+            { illustration: 'peek-cover', label: t('Covered') },
+            { illustration: 'peek-bad-lift', label: t('Lifted') },
+          ],
+          answer: [0],
+          why: t('Cover the cards.'),
+        },
+        {
+          id: 'q-multi',
+          lesson: 'hand-rankings',
+          kind: 'choice',
+          prompt: t('Pick both'),
+          options: [{ label: t('One') }, { label: t('Two') }, { label: t('Three') }],
+          answer: [0, 2],
+          why: t('One and Three.'),
+        },
+        { id: 'q-best', lesson: 'hand-rankings', kind: 'best-hand', hole: '2c 3d', board: 'Ah Kh Qh Jh Th' },
+      ],
+    },
+  ],
   PRACTICES: [{ id: 'first-hand', title: t('p'), script: {} } as unknown as Practice],
 };

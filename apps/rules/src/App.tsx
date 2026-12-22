@@ -2,10 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { HomeLink } from '@holdem-lab/ui';
 import { SettingsPanel } from './components/SettingsPanel';
 import { Sheet } from './components/Sheet';
-import { SECTIONS } from './content';
+import { QUIZZES, SECTIONS } from './content';
 import { I18nProvider, createTranslator } from './i18n/i18n';
-import { emptyProgress, loadProgress, markRead, saveProgress } from './progress';
+import { emptyProgress, loadProgress, markRead, recordQuiz, saveProgress } from './progress';
 import { loadSettings, saveSettings } from './settings';
+import { QuizRunner } from './screens/QuizRunner';
 import { Reader } from './screens/Reader';
 import { Toc } from './screens/Toc';
 import type { Route } from './route';
@@ -19,6 +20,7 @@ export function App() {
   const translator = useMemo(() => createTranslator(settings.locale), [settings.locale]);
   const { t } = translator;
   const onRead = useCallback((id: string) => setProgress((p) => markRead(p, id)), []);
+  const onFinish = useCallback((quiz: string, correct: number, total: number) => setProgress((p) => recordQuiz(p, quiz, correct, total)), []);
   const closeSheet = useCallback(() => setSheet(false), []);
 
   useEffect(() => {
@@ -44,6 +46,7 @@ export function App() {
         </header>
         <main className="main" data-page={route.page}>
           {route.page === 'toc' && <Toc progress={progress} go={go} />}
+          {route.page === 'quiz' && <QuizScreen route={route} onFinish={onFinish} go={go} />}
           {route.page === 'read' && <ReadScreen route={route} onRead={onRead} go={go} />}
         </main>
       </div>
@@ -61,4 +64,10 @@ function ReadScreen({ route, onRead, go }: { route: Extract<Route, { page: 'read
   const lesson = section?.lessons.find((l) => l.id === route.lesson);
   if (!section || !lesson) return null;
   return <Reader section={section} lesson={lesson} onRead={onRead} go={go} />;
+}
+
+function QuizScreen({ route, onFinish, go }: { route: Extract<Route, { page: 'quiz' }>; onFinish: (quiz: string, correct: number, total: number) => void; go: (r: Route) => void }) {
+  const quiz = QUIZZES.find((q) => q.id === route.quiz);
+  if (!quiz) return null;
+  return <QuizRunner key={quiz.id} quiz={quiz} onFinish={(c, t) => onFinish(quiz.id, c, t)} go={go} />;
 }
