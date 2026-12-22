@@ -6,9 +6,13 @@ import {
   formatClock,
   jump,
   newClock,
+  nextTime,
   pause,
   positionAt,
   resume,
+  schedule,
+  startNow,
+  startsAt,
 } from './clock'
 import { SAMPLE_STRUCTURE } from './structure'
 
@@ -164,5 +168,49 @@ describe('formatClock', () => {
     expect(formatClock(753_001)).toBe('12:34')
     expect(formatClock(0)).toBe('0:00')
     expect(formatClock(3_723_000)).toBe('1:02:03')
+  })
+})
+
+describe('scheduled start', () => {
+  const NOW = new Date('2026-12-22T20:30:00').getTime()
+  const AT = new Date('2026-12-22T21:00:00').getTime()
+
+  it('waits until the start time, then counts down from it', () => {
+    const s = schedule(newClock(S), NOW, AT)
+    expect(s.revision).toBe(2)
+    expect(startsAt(s, NOW)).toBe(AT)
+    expect(elapsedAt(s, NOW)).toBe(0)
+    expect(elapsedAt(s, AT + 5 * MIN)).toBe(5 * MIN)
+    expect(startsAt(s, AT)).toBeNull()
+  })
+
+  it('is not a scheduled start once the clock has run', () => {
+    expect(startsAt(resume(newClock(S), NOW), NOW)).toBeNull()
+    expect(startsAt({ ...newClock(S), elapsedMs: MIN }, NOW)).toBeNull()
+  })
+
+  it('only schedules a clock that has not started', () => {
+    const running = resume(newClock(S), NOW - MIN)
+    expect(schedule(running, NOW, AT)).toBe(running)
+  })
+
+  it('starts right away on request', () => {
+    const s = startNow(schedule(newClock(S), NOW, AT), NOW)
+    expect(startsAt(s, NOW)).toBeNull()
+    expect(elapsedAt(s, NOW + MIN)).toBe(MIN)
+  })
+
+  it('cancels back to not started when paused', () => {
+    const s = pause(schedule(newClock(S), NOW, AT), NOW)
+    expect(s).toMatchObject({ running: false, elapsedMs: 0 })
+    expect(startsAt(s, NOW)).toBeNull()
+  })
+
+  it('reads a clock time as the next time it comes around', () => {
+    expect(nextTime('21:00', NOW)).toBe(AT)
+    expect(nextTime('20:00', NOW)).toBe(new Date('2026-12-23T20:00:00').getTime())
+    expect(nextTime('20:30', NOW)).toBe(new Date('2026-12-23T20:30:00').getTime())
+    expect(nextTime('25:00', NOW)).toBeNull()
+    expect(nextTime('', NOW)).toBeNull()
   })
 })

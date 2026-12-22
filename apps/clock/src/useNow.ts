@@ -20,5 +20,7 @@ export function useNow(): number {
       window.removeEventListener('focus', refresh);
     };
   }, []);
-  return now;
+  // The tick only drives re-renders; a render caused by anything else (a click that just
+  // re-anchored the clock) must not see a time up to a second old.
+  return Math.max(now, Date.now());
 }

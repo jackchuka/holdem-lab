@@ -31,6 +31,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet-title { flex: 1; font-weight: 800; }
 .sheet-close { background: none; border: 0; font-size: 22px; line-height: 1; padding: 0 4px; }
 .editor { display: flex; flex-direction: column; gap: 10px; }
+.sheet .takeover { width: 100%; margin-top: 12px; color: var(--panel-fg); border-color: color-mix(in srgb, var(--panel-fg) 25%, transparent); }
 .setting { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 0; font-size: 16px; }
 
 .face { display: flex; flex-direction: column; gap: 14px; }
@@ -117,6 +118,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .controls .btn { flex: 1; min-height: 56px; font-size: 22px; }
 .controls .main-toggle { flex: 3; }
 .controls.secondary { flex-wrap: nowrap; }
+.controls.schedule { align-items: center; flex-wrap: nowrap; }
+.schedule-label { flex: 2; display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted); white-space: nowrap; }
+.schedule-label input { flex: 1; min-width: 0; font: inherit; color: var(--fg); padding: 8px 10px; border-radius: 12px; border: 1px solid var(--btn-border); background: var(--surface); }
 .controls.secondary .btn { font-size: 16px; min-height: 48px; white-space: nowrap; padding: 10px 8px; }
 .players-panel { display: flex; flex-direction: column; gap: 10px; background: var(--surface); border-radius: 18px; padding: 14px 16px; }
 .players-stats { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 14px; font-size: 20px; font-variant-numeric: tabular-nums; }

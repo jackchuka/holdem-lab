@@ -1,7 +1,12 @@
-import { elapsedAt, formatClock, positionAt, type ClockState } from '../clock';
+import { elapsedAt, formatClock, positionAt, startsAt, type ClockState } from '../clock';
 import { useI18n } from '../i18n/i18n';
 import { averageStack, remaining, totalChips, type Players } from '../players';
 import type { Level } from '../structure';
+
+const hhmm = (ms: number) => {
+  const d = new Date(ms);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+};
 
 export function ClockFace({
   clock,
@@ -23,14 +28,19 @@ export function ClockFace({
   const current = pos.item.type === 'level' ? pos.item : null;
   const upcoming = pos.next?.level ?? null;
   const shown = current ?? upcoming;
+  const scheduledAt = startsAt(clock, now);
   const avg = players && players.entries > 0 ? averageStack(players, clock.structure.startingStack) : null;
 
   return (
     <div className={`face face-${size}`}>
       <div className="face-title">
         <span>{clock.structure.name}</span>
-        {!clock.running && (
-          <span className="face-paused">{t(clock.elapsedMs === 0 ? 'clock.notStarted' : 'clock.paused')}</span>
+        {scheduledAt !== null ? (
+          <span className="face-paused">{t('clock.startsAt', { time: hhmm(scheduledAt) })}</span>
+        ) : (
+          !clock.running && (
+            <span className="face-paused">{t(clock.elapsedMs === 0 ? 'clock.notStarted' : 'clock.paused')}</span>
+          )
         )}
       </div>
       {isBreak ? (
@@ -55,6 +65,12 @@ export function ClockFace({
         <div className="face-next">
           <span className="muted">{t('clock.next')}</span>
           <b>{[blinds(upcoming), ante(upcoming)].filter(Boolean).join(' · ')}</b>
+        </div>
+      )}
+      {scheduledAt !== null && (
+        <div className="face-next">
+          <span className="muted">{t('clock.untilStart')}</span>
+          <b>{formatClock(scheduledAt - now)}</b>
         </div>
       )}
       {pos.untilBreakMs !== null && (

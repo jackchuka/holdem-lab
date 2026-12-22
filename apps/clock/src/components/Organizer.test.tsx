@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider, createTranslator } from '../i18n/i18n';
-import { elapsedAt, newClock, positionAt, type ClockState } from '../clock';
+import { elapsedAt, newClock, positionAt, startsAt, type ClockState } from '../clock';
 import type { Players } from '../players';
-import { decodeShare } from '../share';
+import { decodeShare, decodeShared } from '../share';
 import { SAMPLE_STRUCTURE } from '../structure';
 import { Organizer } from './Organizer';
 
@@ -229,5 +229,51 @@ describe('Organizer', () => {
     fireEvent.click(btn('QR を表示'));
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByTestId('qr-full')).toBeNull();
+  });
+
+  describe('scheduled start', () => {
+    const hhmm = (ms: number) => {
+      const d = new Date(ms);
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    };
+    const later = () => hhmm(Date.now() + 2 * 60 * MIN);
+
+    it('schedules a start time and counts down to it', async () => {
+      const spy = await setup();
+      const at = later();
+      fireEvent.change(screen.getByLabelText('開始時刻'), { target: { value: at } });
+      fireEvent.click(btn('予約'));
+      const scheduled = spy.clock.at(-1)!;
+      expect(startsAt(scheduled, Date.now())).toBeGreaterThan(Date.now());
+      expect(screen.getAllByText(`${at} 開始`).length).toBeGreaterThan(0);
+      expect(screen.getByText('開始まで')).toBeTruthy();
+      expect(btn('今すぐ開始')).toBeTruthy();
+      expect(screen.queryByLabelText('開始時刻')).toBeNull();
+    });
+
+    it('cancels the schedule back to not started', async () => {
+      const spy = await setup();
+      fireEvent.change(screen.getByLabelText('開始時刻'), { target: { value: later() } });
+      fireEvent.click(btn('予約'));
+      fireEvent.click(btn('予約を取り消す'));
+      expect(spy.clock.at(-1)).toMatchObject({ running: false, elapsedMs: 0 });
+      expect(screen.getAllByText('開始前').length).toBeGreaterThan(0);
+      expect(btn('開始')).toBeTruthy();
+    });
+
+    it('starts right away on request', async () => {
+      const spy = await setup();
+      fireEvent.change(screen.getByLabelText('開始時刻'), { target: { value: later() } });
+      fireEvent.click(btn('予約'));
+      fireEvent.click(btn('今すぐ開始'));
+      expect(startsAt(spy.clock.at(-1)!, Date.now())).toBeNull();
+      expect(btn('一時停止')).toBeTruthy();
+    });
+  });
+
+  it('puts the player counts in the shared url', async () => {
+    await setup(fresh(), { entries: 15, eliminated: 3 });
+    const shared = await decodeShared(new URL(qrUrl()!).hash);
+    expect(shared.players).toEqual({ entries: 15, eliminated: 3 });
   });
 });

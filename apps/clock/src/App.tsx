@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { HomeLink } from '@holdem-lab/ui';
+import { ConfirmDialog } from './components/ConfirmDialog';
 import { Organizer } from './components/Organizer';
 import { Participant } from './components/Participant';
 import { Setup } from './components/Setup';
@@ -8,6 +9,7 @@ import { Sheet } from './components/Sheet';
 import { I18nProvider, createTranslator } from './i18n/i18n';
 import { newClock } from './clock';
 import { loadSettings, saveSettings } from './settings';
+import { decodeShared } from './share';
 import { loadSaved, saveSaved, type Saved } from './store';
 import type { Structure } from './structure';
 import { NO_PLAYERS } from './players';
@@ -41,6 +43,19 @@ export function App() {
   const { t } = translator;
   const [hash, setHash] = useState(() => location.hash);
   const closeSheet = useCallback(() => setSheet(false), []);
+  const [takingOver, setTakingOver] = useState(false);
+
+  const takeOver = () => {
+    setTakingOver(false);
+    decodeShared(hash).then(
+      ({ clock, players }) => {
+        setSaved({ draft: clock.structure, clock, players: players ?? NO_PLAYERS });
+        history.replaceState(null, '', location.pathname + location.search);
+        setHash('');
+      },
+      () => {},
+    );
+  };
 
   useEffect(() => {
     const onHash = () => setHash(location.hash);
@@ -72,7 +87,25 @@ export function App() {
       {sheet && (
         <Sheet label={t('settings.title')} onClose={closeSheet}>
           <SettingsPanel settings={settings} onChange={setSettings} />
+          {hash && (
+            <button
+              className="btn takeover"
+              onClick={() => {
+                setSheet(false);
+                setTakingOver(true);
+              }}
+            >
+              {t('takeover.button')}
+            </button>
+          )}
         </Sheet>
+      )}
+      {takingOver && (
+        <ConfirmDialog
+          message={t(saved.clock ? 'takeover.confirmReplace' : 'takeover.confirm')}
+          onOk={takeOver}
+          onCancel={() => setTakingOver(false)}
+        />
       )}
     </I18nProvider>
   );
