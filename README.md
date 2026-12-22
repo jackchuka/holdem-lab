@@ -18,6 +18,27 @@
 
 ## アプリ
 
+### <img src="apps/rules/public/icon.svg" width="28" align="top" alt=""> Rules
+
+**はじめてのホームゲームの前に、ルールをひと通り。**<br>
+ポーカーを知らない人が、ルールからテーブルでの作法までを読んで、クイズと練習ハンドで確かめる PWA。
+
+*Texas Hold'em rules for complete beginners, before the first home game.*
+
+<img src="docs/assets/rules-toc.png" width="30%" alt="目次"> <img src="docs/assets/rules-lesson.png" width="30%" alt="レッスン"> <img src="docs/assets/rules-quiz.png" width="30%" alt="クイズ">
+
+**[Rules を開く](https://holdem-lab.com/rules/)**。スマホで開いて「ホーム画面に追加」すると、オフラインでも使える。
+
+- **読み物 2 セクション 12 レッスン**
+  - 基本ルール（カード、役の強さ、1ハンドの流れ、手札の扱い方、テーブルでの約束など）8レッスン
+  - トーナメント 4レッスン
+  - 読み終えたレッスンは目次に ✓ が付き、続きから読める
+- **クイズと練習ハンド**
+  - 基本ルールとトーナメントのクイズ。間違えると、読み直すとよいレッスンを案内する
+  - 台本どおりに進む練習ハンドで、ベットの流れからショーダウンまでを一度通して体験できる
+- **イラスト**: 手札の見方、フォールドの仕方、ストリングベット、サイドポットなどを図で見せる
+- **日本語／英語**、4つのテーマ、オフライン対応。進み具合は端末の中だけに保存し、サーバーには送らない
+
 ### <img src="apps/fortune/public/icon.svg" width="28" align="top" alt=""> Fortune
 
 **配られた7枚で、今日を占う。**<br>
@@ -146,6 +167,7 @@
 
 | パス | 内容 |
 | --- | --- |
+| `apps/rules` | Rules（React + Vite の PWA） |
 | `apps/flashcards` | Flashcards（React + Vite の PWA） |
 | `apps/glossary` | Glossary（React + Vite の PWA） |
 | `apps/equity` | Equity（React + Vite の PWA） |
