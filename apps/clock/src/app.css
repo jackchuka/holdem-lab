@@ -161,3 +161,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .org-side .controls .btn { min-height: 48px; }
   .org-side .players-actions .btn { min-height: 40px; padding: 6px; }
 }
+.slist { width: 100%; border-collapse: collapse; font-size: 18px; font-variant-numeric: tabular-nums; }
+.slist th { text-align: right; white-space: nowrap; font-size: 15px; font-weight: 600; opacity: 0.7; padding: 6px 8px; }
+.slist td { text-align: right; padding: 8px; white-space: nowrap; border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+.slist th:first-child, .slist td:first-child { text-align: left; }
+.slist tr.slist-past td { opacity: 0.45; }
+.slist tr.slist-break td { font-weight: 700; }
+.slist tr[aria-current='step'] td { background: var(--accent); color: var(--accent-fg); font-weight: 800; }

@@ -4,6 +4,7 @@ import {
   elapsedAt,
   extendBreak,
   formatClock,
+  itemStarts,
   jump,
   newClock,
   nextTime,
@@ -212,5 +213,21 @@ describe('scheduled start', () => {
     expect(nextTime('20:30', NOW)).toBe(new Date('2026-12-23T20:30:00').getTime())
     expect(nextTime('25:00', NOW)).toBeNull()
     expect(nextTime('', NOW)).toBeNull()
+  })
+})
+
+describe('itemStarts', () => {
+  const T = 1_000_000
+  it('counts from a scheduled start', () => {
+    const s = schedule(newClock(S), T, T + 10 * MIN)
+    expect(itemStarts(s, T)).toEqual([T + 10 * MIN, T + 25 * MIN, T + 40 * MIN, T + 50 * MIN])
+  })
+  it('stays fixed while running', () => {
+    const s = resume(newClock(S), T)
+    expect(itemStarts(s, T + 20 * MIN)).toEqual(itemStarts(s, T))
+  })
+  it('shifts later starts by the paused time', () => {
+    const s = pause(resume(newClock(S), T), T + 5 * MIN)
+    expect(itemStarts(s, T + 8 * MIN)[1]).toBe(T + 18 * MIN)
   })
 })

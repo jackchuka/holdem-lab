@@ -45,6 +45,14 @@ afterEach(() => {
 });
 
 describe('Participant', () => {
+  it('lists every item with its start time', async () => {
+    await open(running(20 * MIN))
+    act(() => screen.getByRole('button', { name: 'ストラクチャー' }).click())
+    const rows = screen.getByRole('dialog').querySelectorAll('tbody tr')
+    expect([...rows].map((r) => r.children[1].textContent)).toEqual(['11:40', '11:55', '12:10', '12:20'])
+    expect(rows[1].getAttribute('aria-current')).toBe('step')
+  })
+
   it('shows a running clock', async () => {
     await open(running());
     expect(screen.getByText('LEVEL 1')).toBeTruthy();

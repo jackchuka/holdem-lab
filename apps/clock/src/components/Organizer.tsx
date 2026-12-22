@@ -21,6 +21,8 @@ import { ClockFace } from './ClockFace';
 import { ConfirmDialog } from './ConfirmDialog';
 import { PlayersPanel } from './PlayersPanel';
 import { QrPanel } from './QrPanel';
+import { Sheet } from './Sheet';
+import { StructureList } from './StructureList';
 
 type Pending = 'prev' | 'next' | 'reset';
 
@@ -49,6 +51,8 @@ export function Organizer({
   const [pending, setPending] = useState<Pending | null>(null);
   const [menu, setMenu] = useState(false);
   const [showQr, setShowQr] = useState(false);
+  const [showList, setShowList] = useState(false);
+  const closeList = useCallback(() => setShowList(false), []);
   const [display, setDisplay] = useState(false);
   const [startTime, setStartTime] = useState('');
 
@@ -219,6 +223,9 @@ export function Organizer({
           <button className="btn qr-open" onClick={() => setShowQr(true)}>
             {t('ctl.qr')}
           </button>
+          <button className="btn" onClick={() => setShowList(true)}>
+            {t('ctl.structure')}
+          </button>
           <button className="btn" onClick={enterDisplay}>
             {t('ctl.display')}
           </button>
@@ -254,6 +261,11 @@ export function Organizer({
             <QrPanel url={shared.url} revision={shared.revision} fullscreen onClose={() => setShowQr(false)} />
           )}
         </div>
+      )}
+      {showList && (
+        <Sheet label={t('ctl.structure')} onClose={closeList}>
+          <StructureList clock={clock} now={now} />
+        </Sheet>
       )}
       {pending && (
         <ConfirmDialog message={t(`confirm.${pending}`)} onOk={confirmed} onCancel={() => setPending(null)} />
