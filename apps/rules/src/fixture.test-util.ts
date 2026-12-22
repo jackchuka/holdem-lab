@@ -19,6 +19,7 @@ export const fixture: Content = {
             { kind: 'hand-row', name: t('Flush'), note: t('Five suited'), cards: 'AsKsQs' },
             { kind: 'illustration', id: 'peek-cover', caption: t('Illustration caption') },
             { kind: 'callout', text: t('Callout') },
+            { kind: 'image', src: { ja: 'shot-ja.png', en: 'shot-en.png' }, alt: { ja: 'スクショ', en: 'Screenshot' } },
           ],
         },
         { id: 'betting', title: t('b'), blocks: [] },
@@ -37,6 +38,7 @@ export const fixture: Content = {
           lesson: 'betting',
           kind: 'choice',
           prompt: t('Which is right?'),
+          figure: { kind: 'image', src: { ja: 'q-ja.png', en: 'q-en.png' }, alt: { ja: '問題の図', en: 'Question figure' } },
           options: [
             { illustration: 'peek-cover', label: t('Covered') },
             { illustration: 'peek-bad-lift', label: t('Lifted') },

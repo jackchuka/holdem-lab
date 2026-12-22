@@ -53,10 +53,17 @@ describe('QuizRunner', () => {
     click('次へ');
     expect(screen.getByText('Which is right?')).toBeTruthy();
     expect(screen.queryByText(/良い例|悪い例/)).toBeNull();
-    for (const img of screen.getAllByRole('img')) expect(img.getAttribute('aria-label')).not.toMatch(/良い例|悪い例/);
+    for (const img of screen.getAllByRole('img')) expect(img.getAttribute('aria-label') ?? '').not.toMatch(/良い例|悪い例/);
     click(/Covered/);
     expect(screen.getByText('Cover the cards.')).toBeTruthy();
     expect(screen.getAllByRole('img').some((i) => /良い例/.test(i.getAttribute('aria-label') ?? ''))).toBe(true);
+  });
+
+  it("shows a question's figure in the current language", () => {
+    renderQuiz();
+    click(/^A/);
+    click('次へ');
+    expect(screen.getByRole('img', { name: '問題の図' }).getAttribute('src')).toBe(`${import.meta.env.BASE_URL}q-ja.png`);
   });
 
   it('confirms a multi-answer question with the confirm button', () => {

@@ -3,7 +3,7 @@ import { parseCards } from '@holdem-lab/engine';
 import { PlayingCard } from '@holdem-lab/ui';
 import type { Locale } from '@holdem-lab/quiz';
 import { tx } from '../content/text';
-import type { Block } from '../content/types';
+import type { Block, Figure } from '../content/types';
 import { Illustration, VERDICTS } from '../illustrations';
 
 const Cards = ({ cards, size }: { cards: string; size?: 'sm' | 'md' | 'lg' }) => (
@@ -13,6 +13,22 @@ const Cards = ({ cards, size }: { cards: string; size?: 'sm' | 'md' | 'lg' }) =>
     ))}
   </>
 );
+
+export function FigureView({ figure, locale, verdicts = true }: { figure: Figure; locale: Locale; verdicts?: boolean }) {
+  if (figure.kind === 'image') {
+    return (
+      <figure className="block-image">
+        <img src={`${import.meta.env.BASE_URL}${tx(figure.src, locale)}`} alt={tx(figure.alt, locale)} />
+      </figure>
+    );
+  }
+  return (
+    <figure className="block-illustration">
+      <Illustration id={figure.id} verdict={verdicts ? VERDICTS[figure.id] : undefined} />
+      <figcaption>{tx(figure.caption, locale)}</figcaption>
+    </figure>
+  );
+}
 
 export function renderBlock(block: Block, locale: Locale, key: number): ReactNode {
   switch (block.kind) {
@@ -50,12 +66,8 @@ export function renderBlock(block: Block, locale: Locale, key: number): ReactNod
         </div>
       );
     case 'illustration':
-      return (
-        <figure key={key} className="block-illustration">
-          <Illustration id={block.id} verdict={VERDICTS[block.id]} />
-          <figcaption>{tx(block.caption, locale)}</figcaption>
-        </figure>
-      );
+    case 'image':
+      return <FigureView key={key} figure={block} locale={locale} />;
     case 'callout':
       return (
         <div key={key} className="callout">

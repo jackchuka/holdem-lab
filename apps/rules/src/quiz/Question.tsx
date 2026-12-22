@@ -5,6 +5,7 @@ import { tx } from '../content/text';
 import type { Question as QuestionData } from '../content/types';
 import { useI18n } from '../i18n/i18n';
 import { Illustration, VERDICTS } from '../illustrations';
+import { FigureView } from '../reader/Blocks';
 import { HAND_ORDER, handName } from './grade';
 
 type Props = {
@@ -33,6 +34,7 @@ export function Question({ q, selected, answered, right, onPick }: Props) {
 
   if (q.kind === 'choice') {
     prompt = tx(q.prompt, locale);
+    if (q.figure) context = <FigureView figure={q.figure} locale={locale} verdicts={false} />;
     items = q.options.map((o, i) => ({
       key: i,
       wide: 'illustration' in o,

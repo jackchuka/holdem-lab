@@ -97,3 +97,16 @@ export function choiceProblems(quizzes: Quiz[]): string[] {
     }),
   );
 }
+
+export function imageSources(sections: Section[], quizzes: Quiz[]): string[] {
+  const blocks = [
+    ...sections.flatMap((s) => s.lessons.flatMap((l) => l.blocks)),
+    ...quizzes.flatMap((q) => q.questions.flatMap((x) => (x.kind === 'choice' && x.figure ? [x.figure] : []))),
+  ];
+  return blocks.flatMap((b) => (b.kind === 'image' ? [b.src.ja, b.src.en] : []));
+}
+
+export function uncoveredLessons(sections: Section[], quizzes: Quiz[]): string[] {
+  const covered = new Set(quizzes.flatMap((q) => q.questions.map((x) => x.lesson)));
+  return sections.flatMap((s) => s.lessons.map((l) => l.id)).filter((id) => !covered.has(id));
+}

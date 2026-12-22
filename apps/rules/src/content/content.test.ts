@@ -1,12 +1,16 @@
-import { categoryOf, evaluate, parseCards } from '@holdem-lab/engine';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { categoryOf, compareHands, evaluate, parseCards } from '@holdem-lab/engine';
 import { describe, expect, it } from 'vitest';
 import {
   cardProblems,
   choiceProblems,
   duplicates,
   idProblems,
+  imageSources,
   lessonRefProblems,
   textProblems,
+  uncoveredLessons,
 } from './checks';
 import { PRACTICES, QUIZZES, SECTIONS, lessonById } from './index';
 import { tx } from './text';
@@ -53,7 +57,7 @@ describe('content', () => {
 
   it('every lesson has a picture', () => {
     const bare = SECTIONS.flatMap((s) => s.lessons)
-      .filter((l) => !l.blocks.some((b) => b.kind === 'cards' || b.kind === 'hand-row' || b.kind === 'illustration'))
+      .filter((l) => !l.blocks.some((b) => ['cards', 'hand-row', 'illustration', 'image'].includes(b.kind)))
       .map((l) => l.id);
     expect(bare).toEqual([]);
   });
@@ -69,6 +73,37 @@ describe('content', () => {
       'handling-cards',
       'table-manners',
     ]);
+  });
+
+  it('tournament has the four lessons in order', () => {
+    expect(SECTIONS[1].lessons.map((l) => l.id)).toEqual(['how-tournaments-work', 'blinds-go-up', 'all-in', 'side-pots']);
+  });
+
+  it('every lesson is covered by a question', () => {
+    expect(uncoveredLessons(SECTIONS, QUIZZES)).toEqual([]);
+  });
+
+  it('every image exists in public/', () => {
+    const sources = imageSources(SECTIONS, QUIZZES);
+    expect(sources.length).toBeGreaterThan(0);
+    const missing = sources.filter((src) => !existsSync(resolve(import.meta.dirname, '../../public', src)));
+    expect(missing).toEqual([]);
+  });
+
+  it('the quizzes have the planned number of questions', () => {
+    const size = (id: string) => QUIZZES.find((q) => q.id === id)!.questions.length;
+    expect(size('basics')).toBeGreaterThanOrEqual(12);
+    expect(size('basics')).toBeLessThanOrEqual(16);
+    expect(size('tournament')).toBeGreaterThanOrEqual(6);
+    expect(size('tournament')).toBeLessThanOrEqual(8);
+  });
+
+  it('player 2 wins the hands the tournament lessons describe', () => {
+    for (const id of ['how-tournaments-work', 'all-in']) {
+      const [board, p1, p2] = lessonById(id)!.lesson.blocks.flatMap((b) => (b.kind === 'cards' ? [b.cards] : []));
+      const rank = (hole: string) => evaluate(parseCards(`${hole} ${board}`));
+      expect(compareHands(rank(p2), rank(p1)), id).toBeGreaterThan(0);
+    }
   });
 
   it('the hand rankings show each hand from strongest to weakest', () => {
@@ -130,6 +165,18 @@ describe('checks can fail', () => {
       'question b answer 2 is out of range',
       'question c answer -1 is out of range',
     ]);
+  });
+});
+
+describe('coverage checks can fail', () => {
+  it('reports lessons no question points at', () => {
+    expect(uncoveredLessons([section(lesson('l1'), lesson('l2'))], [quiz(choice('q1', [0], 'l1'))])).toEqual(['l2']);
+  });
+
+  it('collects image sources from lessons and question figures', () => {
+    const img = { kind: 'image' as const, src: { ja: 'a.png', en: 'b.png' }, alt: t('x') };
+    const q = { ...choice('q1', [0]), figure: { ...img, src: { ja: 'c.png', en: 'd.png' } } } as Quiz['questions'][number];
+    expect(imageSources([section(lesson('l1', [img]))], [quiz(q)])).toEqual(['a.png', 'b.png', 'c.png', 'd.png']);
   });
 });
 

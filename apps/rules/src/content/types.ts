@@ -21,7 +21,10 @@ export type Block =
   | { kind: 'cards'; cards: string; caption?: Text }
   | { kind: 'hand-row'; name: Text; note: Text; cards: string }
   | { kind: 'illustration'; id: IllustrationId; caption: Text }
-  | { kind: 'callout'; text: Text };
+  | { kind: 'callout'; text: Text }
+  | { kind: 'image'; src: Text; alt: Text };
+
+export type Figure = Extract<Block, { kind: 'illustration' | 'image' }>;
 
 export type Lesson = { id: string; title: Text; blocks: Block[] };
 
@@ -33,7 +36,7 @@ export type Section = { id: SectionId; title: Text; lessons: Lesson[] };
 export type Option = { label: Text } | { illustration: IllustrationId; label: Text };
 
 export type Question = { id: string; lesson: string } & (
-  | { kind: 'choice'; prompt: Text; options: Option[]; answer: number[]; why: Text }
+  | { kind: 'choice'; prompt: Text; figure?: Figure; options: Option[]; answer: number[]; why: Text }
   | { kind: 'compare'; a: string; b: string; board?: string; why?: Text }
   | { kind: 'best-hand'; hole: string; board: string }
 );

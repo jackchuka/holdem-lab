@@ -44,6 +44,7 @@ describe('Reader', () => {
     }
     expect(document.querySelectorAll('[data-card]')).toHaveLength(5);
     expect(screen.getByRole('img', { name: '良い例：伏せた2枚のカードを両手で覆っている' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: 'スクショ' }).getAttribute('src')).toBe(`${import.meta.env.BASE_URL}shot-ja.png`);
   });
 
   it('shows the position in the section', () => {
