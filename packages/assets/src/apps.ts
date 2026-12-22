@@ -1,6 +1,13 @@
 // Listed in the order they appear on the top page. Adding an app means adding one row here.
 export const APPS = [
   {
+    id: 'rules', title: 'Rules', ja: '初めての人のためのポーカーのルール入門', en: 'Poker rules for first-timers', devPort: 5179, shot: 'rules-toc.png',
+    lead: {
+      ja: 'ホームゲームに初めて参加する前に読む、テキサスホールデムのルール・トーナメント・マナーの入門。読み終えたらクイズと練習ハンドで確かめられる。',
+      en: 'A first read before your first home game: the rules of Texas Hold’em, how tournaments work and table manners, with quizzes and practice hands to check yourself.',
+    },
+  },
+  {
     id: 'fortune', title: 'Fortune', ja: '配られた7枚で占う今日のポーカー運勢', en: 'Daily poker fortune', devPort: 5175, shot: 'fortune-reveal.png',
     lead: {
       ja: '手札2枚とボード5枚でできた役で、今日の吉凶を決めるポーカーのおみくじ。友達の名前でも占えて、結果は画像つきでシェアできる。',

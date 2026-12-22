@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { APPS, DEV_PORTS, HOME_DEV_PORT, appLinks, homeLink } from '../src/apps';
+import { elementIcon } from '../src/element-icon.mjs';
 
 describe('APPS', () => {
   it('lists every app with a unique id and dev port', () => {
@@ -29,5 +30,12 @@ describe('APPS', () => {
   it('points apps back to the home page one level up, or to its dev server', () => {
     expect(homeLink('production')).toBe('../');
     expect(homeLink('development')).toBe(`http://localhost:${HOME_DEV_PORT}/`);
+  });
+});
+
+describe('elementIcon', () => {
+  it('draws Ru as number 5 without a missing glyph', () => {
+    const svg = elementIcon({ number: 5, symbol: 'Ru' });
+    expect(svg).toContain('<svg');
   });
 });

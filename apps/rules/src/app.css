@@ -1,0 +1,30 @@
+html, body, #root { margin: 0; height: 100%; }
+body {
+  background-color: var(--bg-solid);
+  background-image: var(--bg);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: -apple-system, system-ui, 'Hiragino Sans', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.app { max-width: 480px; height: 100%; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 16px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+.app-header { display: flex; align-items: center; gap: 10px; }
+.app-header img { width: 32px; height: 32px; border-radius: 8px; }
+.app-header h1 { font-size: 22px; font-weight: 800; margin: 0; }
+.spacer { flex: 1; }
+.icon-button { background: none; border: 0; font-size: 20px; padding: 4px 8px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--btn-border); background: transparent; font-size: 15px; white-space: nowrap; }
+.chip[aria-pressed='true'] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 700; }
+.main { flex: 1; min-height: 0; overflow-y: auto; }
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-end; justify-content: center; z-index: 10; }
+.sheet { width: 100%; max-width: 480px; max-height: 88dvh; overflow-y: auto; box-sizing: border-box; padding: 12px 14px calc(16px + env(safe-area-inset-bottom)); border-radius: 18px 18px 0 0; background: var(--panel); color: var(--panel-fg); }
+.sheet .chip { border-color: color-mix(in srgb, var(--panel-fg) 20%, transparent); }
+.sheet-head { display: flex; align-items: center; margin-bottom: 8px; }
+.sheet-title { flex: 1; font-weight: 800; }
+.sheet-close { background: none; border: 0; font-size: 22px; line-height: 1; padding: 0 4px; }
+.editor { display: flex; flex-direction: column; gap: 10px; }
+.setting { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 0; font-size: 18px; }

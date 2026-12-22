@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 describe('appLinks', () => {
   it('points to sibling paths in builds, as on holdem-lab.com', () => {
     expect(appLinks('production')).toEqual({
+      rules: '../rules/',
       flashcards: '../flashcards/',
       glossary: '../glossary/',
       equity: '../equity/',
@@ -15,6 +16,7 @@ describe('appLinks', () => {
 
   it('points to each app’s own dev server in development', () => {
     expect(appLinks('development')).toEqual({
+      rules: `http://localhost:${DEV_PORTS.rules}/`,
       flashcards: `http://localhost:${DEV_PORTS.flashcards}/`,
       glossary: `http://localhost:${DEV_PORTS.glossary}/`,
       equity: `http://localhost:${DEV_PORTS.equity}/`,
