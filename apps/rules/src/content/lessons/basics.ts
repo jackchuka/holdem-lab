@@ -226,6 +226,10 @@ const handFlow: Lesson = {
       'ボタンの左隣が出す少ないほうをスモールブラインド（SB）、その左隣が出す多いほうをビッグブラインド（BB）といいます。SB は BB の半分にすることが多いです。',
       'The first player to the left posts the smaller amount, the small blind (SB). The next player posts the larger amount, the big blind (BB). The small blind is usually half the big blind.',
     ),
+    p(
+      'ブラインドがあるのは、毎ハンド必ず取り合うチップがあるようにするためです。誰も何も出さなければ、強い手札が来るまで降り続ければよく、ゲームが進みません。ブラインドは毎ハンド左隣へ移るので、全員が順番に同じだけ払います。',
+      'Blinds make sure there is always something to win in every hand. Without them, you could just fold until you got a great hand and the game would go nowhere. The blinds move one seat to the left each hand, so everyone pays the same in turn.',
+    ),
     pic(
       'table-order',
       'テーブルを上から見たところ。順番は時計回り、つまり左隣の人へ回ります。',
