@@ -5,10 +5,10 @@ import type { HandScript } from '../practice/script';
 import type { TableState } from '../practice/table';
 import { CHIP, CardBack, CardFace, Chip, DealerButton, Frame, INK, LINE, Label, Seat } from './parts';
 
-const W = 360;
-const H = 380;
+const W = 400;
+const H = 420;
 const CX = W / 2;
-const CY = 190;
+const CY = 200;
 const COLORS = ['var(--player-2)', 'var(--player-1)', 'var(--player-3)', 'var(--player-4)', 'var(--player-5)', 'var(--player-6)'];
 
 // The hero sits at the bottom; seat numbers go clockwise from there, which is "to the left" at a real table.
@@ -27,24 +27,22 @@ export function PracticeTable({ script, state, reveal }: { script: HandScript; s
   return (
     <div className="illus practice-table" role="img" aria-label={label}>
       <Frame w={W} h={H}>
-        <ellipse cx={CX} cy={CY} rx={122} ry={84} fill={INK} />
-        <ellipse cx={CX} cy={CY} rx={112} ry={74} fill="var(--ok)" stroke={INK} strokeWidth={LINE} />
+        <ellipse cx={CX} cy={CY} rx={105} ry={76} fill={INK} />
+        <ellipse cx={CX} cy={CY} rx={95} ry={66} fill="var(--ok)" stroke={INK} strokeWidth={LINE} />
         {board.map((c, i) => (
-          <CardFace key={c} card={c} x={CX + (i - 2) * 31} y={CY - 8} w={28} />
+          <CardFace key={c} card={c} x={CX + (i - 2) * 29} y={CY - 2} w={26} />
         ))}
         {pot > 0 && (
-          <Label x={CX} y={CY + 40} size={15} fill="var(--card-bg)">
+          <Label x={CX} y={CY + 32} size={15} fill="var(--card-bg)">
             {t('practice.pot', { amount: pot })}
           </Label>
         )}
         {script.seats.map((seat, i) => {
           const a = angleOf(i, script.hero, n);
-          const [x, y] = at(a, 140, 120);
-          // Labels go on the outer side of the seat so they never sit on the felt.
-          const [nameY, statusY] = y < CY - 1 ? [y - 50, y - 33] : [y + 41, y + 58];
-          const [bx, by] = at(a, 100, 64);
-          const [dx, dy] = at(a + 22, 104, 70);
-          const side = x < CX - 1 ? 1 : x > CX + 1 ? -1 : 1;
+          const [x, y] = at(a, 150, 150);
+          // Every seat uses the same layout: labels under the avatar, cards at its lower right, chips and the button on the felt in front of it.
+          const [bx, by] = at(a, 82, 50);
+          const [dx, dy] = at(a + 35, 86, 56);
           const folded = state.folded[i];
           const hole = script.holes[i];
           const faceUp = hole && (i === script.hero || reveal.includes(i)) ? parseCards(hole).map(cardToString) : null;
@@ -56,24 +54,24 @@ export function PracticeTable({ script, state, reveal }: { script: HandScript; s
               <g opacity={folded ? 0.4 : 1}>
                 <Seat x={x} y={y} color={COLORS[i % COLORS.length]} />
               </g>
-              <Label x={x} y={nameY} size={15}>
+              <Label x={x} y={y + 41} size={15}>
                 {tx(seat.name, locale)}
               </Label>
-              <Label x={x} y={statusY} size={14} weight={600} fill={folded ? 'var(--muted)' : 'var(--fg)'}>
+              <Label x={x} y={y + 58} size={14} weight={600} fill={folded ? 'var(--muted)' : 'var(--fg)'}>
                 {status}
               </Label>
               {!folded &&
                 [0, 1].map((k) =>
                   faceUp ? (
-                    <CardFace key={k} card={faceUp[k]} x={x + side * (34 + k * 16)} y={y - 2} w={20} />
+                    <CardFace key={k} card={faceUp[k]} x={x + 26 + k * 15} y={y + 2} w={18} />
                   ) : (
-                    <CardBack key={k} x={x + side * (34 + k * 9)} y={y - 2} w={18} angle={k * 8} />
+                    <CardBack key={k} x={x + 26 + k * 9} y={y + 2} w={16} angle={k * 8} />
                   ),
                 )}
               {state.committed[i] > 0 && (
                 <g>
                   <Chip x={bx} y={by - 6} r={9} color={CHIP.blue} />
-                  <Label x={bx} y={by + 18} size={14} fill="var(--card-bg)">
+                  <Label x={bx} y={by + 16} size={14} fill="var(--card-bg)">
                     {state.committed[i]}
                   </Label>
                 </g>
