@@ -19,7 +19,6 @@ export function Toc({ progress, go, content = realContent }: Props) {
     <div className="toc">
       <div className="hero">
         <h2>{t('toc.title')}</h2>
-        <p>{t('toc.subtitle')}</p>
       </div>
       {content.SECTIONS.map((section) => {
         const read = section.lessons.filter((l) => progress.read.includes(l.id)).length;

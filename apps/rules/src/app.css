@@ -28,8 +28,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet-close { background: none; border: 0; font-size: 22px; line-height: 1; padding: 0 4px; }
 .editor { display: flex; flex-direction: column; gap: 10px; }
 .setting { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 0; font-size: 18px; }
-.hero h2 { font-size: 26px; margin: 6px 0 4px; }
-.hero p { margin: 0 0 18px; color: var(--muted); font-size: 18px; }
+.hero h2 { font-size: 26px; margin: 6px 0 18px; }
 .toc-section { background: var(--surface); border: 1px solid var(--btn-border); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
 .toc-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 20px; margin-bottom: 6px; }
 .toc-head small { font-weight: 400; color: var(--muted); font-size: 16px; }

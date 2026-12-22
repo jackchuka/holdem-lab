@@ -383,8 +383,8 @@ const handlingCards: Lesson = {
       'After looking, leave your cards face down in front of you.',
     ),
     p(
-      '手札の上には、チップを1枚載せておきます。これをカードプロテクターといいます。まだハンドに残っている目印になり、ほかのカードと混ざるのを防ぎます。',
-      'Put a single chip on top of them. This is a card protector. It shows you are still in the hand and keeps your cards from getting mixed up with others.',
+      '手札の上にチップを1枚載せておく人もいます。これをカードプロテクターといいます。必須ではありませんが、まだハンドに残っている目印になり、ほかのカードと混ざるのを防げます。',
+      'Some players rest a single chip on top of them. This is a card protector. It is optional, but it shows you are still in the hand and keeps your cards from getting mixed up with others.',
     ),
     pic('protector', '伏せた手札の上にチップを1枚', 'One chip resting on the face-down cards'),
     h('フォールドのしかた', 'How to fold'),
