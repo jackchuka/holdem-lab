@@ -28,7 +28,7 @@ const cardsLesson: Lesson = {
     cards('As Ah Ad Ac', '左から、スペード、ハート、ダイヤ、クラブの A', 'The ace of spades, hearts, diamonds and clubs'),
     h('ランクの並び', 'Ranks'),
     p(
-      'カードの数字をランクといいます。強い順に、A、K、Q、J、10、9、8、7、6、5、4、3、2 です。A が一番強く、2 が一番弱いランクです。',
+      'カードに書かれた数字や文字をランクといいます。強い順に、A、K、Q、J、10、9、8、7、6、5、4、3、2 です。A が一番強く、2 が一番弱いランクです。',
       'The number or letter on a card is its rank. From highest to lowest: A, K, Q, J, 10, 9, 8, 7, 6, 5, 4, 3, 2. The ace is the highest rank and the 2 is the lowest.',
     ),
     p(
@@ -89,8 +89,8 @@ const handRankings: Lesson = {
     ]),
     row('Ts Th Ac 8d 4s', ['ワンペア', 'One pair'], ['同じランク2枚の組が1つ', 'Two cards of the same rank']),
     row('Ah Js 8d 5c 3s', ['ハイカード', 'High card'], [
-      'どの役もできていない。一番強いカードで比べる',
-      'None of the above. The highest card counts',
+      'ペアなどの組み合わせが何もない。一番強いカードで比べる',
+      'No pair or other combination. The highest card counts',
     ]),
     note(
       'フラッシュはストレートより強い役です。名前が似ていて取り違えやすいので、気をつけてください。',
@@ -176,7 +176,7 @@ const ties: Lesson = {
     h('キッカー', 'Kickers'),
     p(
       '役もランクも同じなら、役に入っていない残りのカードで比べます。この残りのカードをキッカーといいます。',
-      'If the hands are also the same rank, the leftover cards that are not part of the pair or set decide it. Those cards are called kickers.',
+      'If the hands are also the same rank, the leftover cards that are not part of the hand decide it. Those cards are called kickers.',
     ),
     cards('Ac 9d 6c 4s 2h', 'ボード', 'Board'),
     cards('As Kd', 'プレイヤー1の手札。一番強い5枚は A、A、K、9、6', "Player 1's hole cards. Best five: A, A, K, 9, 6"),
@@ -267,8 +267,8 @@ const handFlow: Lesson = {
       'On the flop, turn and river, the first player still in the hand to the left of the button goes first. If the button is still in, the button acts last.',
     ),
     note(
-      'プリフロップだけは BB の左隣から、フロップからはボタンの左隣から始まります。',
-      'Preflop starts left of the big blind. From the flop on, it starts left of the button.',
+      'プリフロップだけは BB の左隣から、フロップからはボタンの左側で残っている人から始まります。',
+      'Preflop starts left of the big blind. From the flop on, it starts with the first player still in to the left of the button.',
     ),
     h('ショーダウン', 'Showdown'),
     p(
@@ -314,11 +314,11 @@ const yourTurn: Lesson = {
     ),
     h('誰かが賭けているとき', 'When someone has bet'),
     p(
-      'コール：前の人が賭けた額と同じ額を出して、そろえます。',
-      'Call: put in the same amount as the current bet.',
+      'コール：いま賭けられている額にそろえます。すでに出しているチップがあれば、足りない分だけを出します。',
+      'Call: match the current bet. If you already have chips in, you only add the difference.',
     ),
     p(
-      'レイズ：前の人が賭けた額より多く出して、賭ける額を引き上げます。',
+      'レイズ：いま賭けられている額より多くして、賭ける額を引き上げます。',
       'Raise: put in more than the current bet, so everyone else has to match the higher amount.',
     ),
     p(
@@ -330,8 +330,8 @@ const yourTurn: Lesson = {
       'Say the big blind is 100 and player 1 bets 300. If player 2 raises, they must add at least 300 more, making it at least 600 in total.',
     ),
     p(
-      'さらにプレイヤー3がレイズするなら、プレイヤー2が上乗せした 300 以上を足して、合計 900 以上にします。',
-      "If player 3 raises again, they must add at least the 300 that player 2 added, making it at least 900.",
+      'プレイヤー2が 600 にレイズしたあと、さらにプレイヤー3がレイズするなら、プレイヤー2が上乗せした 300 以上を足して、合計 900 以上にします。',
+      'If player 2 raises to 600 and player 3 raises again, player 3 must add at least the 300 that player 2 added, making it at least 900.',
     ),
     p(
       'プリフロップでは、BB がすでに賭けられているものとして扱います。BB が 100 なら、コールは 100、レイズは合計 200 以上です。',
@@ -343,12 +343,12 @@ const yourTurn: Lesson = {
       'Fold: give up your cards and drop out of the hand. You can fold on any turn, but the chips you have already put in stay in the pot.',
     ),
     note(
-      'プリフロップで誰もレイズせずに BB まで回ってきたら、BB はチェックできます。ほかの人はすでに BB と同じ額をそろえているからです。',
-      'Preflop, if no one raised by the time it gets back to the big blind, the big blind may check, because everyone else has only matched the big blind.',
+      'プリフロップで誰もレイズせずに BB まで回ってきたら、BB はチェックかレイズを選べます。ほかの人は BB と同じ額をそろえただけで、BB はまだ一度もアクションしていないからです。',
+      'Preflop, if no one raised by the time it gets back to the big blind, the big blind may check or raise, because everyone else has only matched the big blind and the big blind has not acted yet.',
     ),
     note(
-      'その回の賭けは、残っている全員が同じ額を出し終えたら終わり、次のカードに進みます。全員がチェックしたときも同じです。',
-      'A betting round ends when everyone still in has put in the same amount, or everyone has checked. Then the next card comes.',
+      'その回の賭けは、残っている全員が同じ額をそろえ、全員が1回以上アクションしたら終わり、次のカードに進みます。全員がチェックしたときも同じです。',
+      'A betting round ends when everyone still in has put in the same amount and everyone has had a turn, or when everyone has checked. Then the next card comes.',
     ),
   ],
 };
@@ -408,7 +408,7 @@ const handlingCards: Lesson = {
     ),
     note(
       'チェックできる場面ではフォールドせず、チェックします。チップを出さずに残れる場面で降りると、まだ残っているほかの人の判断に影響するためです。',
-      'If you can check, check instead of folding. Folding when it costs nothing to stay in gives information away and affects the players who are still in.',
+      'If you can check, check instead of folding. Folding when you could stay in for free affects the players who are still in.',
     ),
     h('ショーダウンでは', 'At showdown'),
     p(
@@ -429,8 +429,8 @@ const tableManners: Lesson = {
     ),
     h('声に出して言う', 'Say what you are doing'),
     p(
-      '「チェック」「コール」「レイズ、600」のように、やることを声に出して言います。声に出したアクションは、その通りに行わなければなりません。',
-      'Say your action out loud: "check", "call", "raise to 600". What you say is binding, so you must do what you announced.',
+      '「チェック」「コール」「600 にレイズ」のように、やることを声に出して言います。レイズの額は、上乗せ分ではなく合計で言います。声に出したアクションは、その通りに行わなければなりません。',
+      'Say your action out loud: "check", "call", "raise to 600". Give a raise as the new total, not the amount added. What you say is binding, so you must do what you announced.',
     ),
     h('降りたハンドの話をしない', "Don't talk about a hand you folded"),
     p(
@@ -453,7 +453,7 @@ const tableManners: Lesson = {
       'The rule exists so no one can push some chips, watch how others react, and then add more.',
     ),
     p(
-      '先に「レイズ、600」のように額を声に出して言えば、チップは何回かに分けて出してもかまいません。',
+      '先に「600 にレイズ」のように額を声に出して言えば、チップは何回かに分けて出してもかまいません。',
       'If you say the amount first, such as "raise to 600", you may then bring the chips in as many trips as you like.',
     ),
     h('大きいチップ1枚はコール', 'One big chip is a call'),

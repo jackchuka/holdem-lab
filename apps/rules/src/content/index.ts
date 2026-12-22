@@ -2,7 +2,7 @@ import { BASICS } from './lessons/basics';
 import type { Lesson, Practice, Quiz, Section } from './types';
 
 export const SECTIONS: Section[] = [
-  { id: 'basics', title: { ja: '基本のルール', en: 'The Basics' }, lessons: BASICS },
+  { id: 'basics', title: { ja: '基本ルール', en: 'The Basics' }, lessons: BASICS },
   { id: 'tournament', title: { ja: 'トーナメント', en: 'Tournaments' }, lessons: [] },
 ];
 
