@@ -18,7 +18,13 @@ export function FigureView({ figure, locale, verdicts = true }: { figure: Figure
   if (figure.kind === 'image') {
     return (
       <figure className="block-image">
-        <img src={`${import.meta.env.BASE_URL}${tx(figure.src, locale)}`} alt={tx(figure.alt, locale)} />
+        <img
+          src={`${import.meta.env.BASE_URL}${tx(figure.src, locale)}`}
+          alt={tx(figure.alt, locale)}
+          width={figure.width}
+          height={figure.height}
+          loading="lazy"
+        />
       </figure>
     );
   }

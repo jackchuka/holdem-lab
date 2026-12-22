@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { categoryOf, compareHands, evaluate, parseCards } from '@holdem-lab/engine';
 import { describe, expect, it } from 'vitest';
@@ -90,6 +90,16 @@ describe('content', () => {
     expect(missing).toEqual([]);
   });
 
+  it('image sizes match the PNG files', () => {
+    const images = SECTIONS.flatMap((s) => s.lessons.flatMap((l) => l.blocks)).flatMap((b) => (b.kind === 'image' ? [b] : []));
+    for (const img of images) {
+      for (const src of [img.src.ja, img.src.en]) {
+        const png = readFileSync(resolve(import.meta.dirname, '../../public', src));
+        expect([png.readUInt32BE(16), png.readUInt32BE(20)], src).toEqual([img.width, img.height]);
+      }
+    }
+  });
+
   it('the quizzes have the planned number of questions', () => {
     const size = (id: string) => QUIZZES.find((q) => q.id === id)!.questions.length;
     expect(size('basics')).toBeGreaterThanOrEqual(12);
@@ -174,7 +184,7 @@ describe('coverage checks can fail', () => {
   });
 
   it('collects image sources from lessons and question figures', () => {
-    const img = { kind: 'image' as const, src: { ja: 'a.png', en: 'b.png' }, alt: t('x') };
+    const img = { kind: 'image' as const, src: { ja: 'a.png', en: 'b.png' }, alt: t('x'), width: 4, height: 3 };
     const q = { ...choice('q1', [0]), figure: { ...img, src: { ja: 'c.png', en: 'd.png' } } } as Quiz['questions'][number];
     expect(imageSources([section(lesson('l1', [img]))], [quiz(q)])).toEqual(['a.png', 'b.png', 'c.png', 'd.png']);
   });

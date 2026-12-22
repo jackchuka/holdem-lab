@@ -22,7 +22,7 @@ export type Block =
   | { kind: 'hand-row'; name: Text; note: Text; cards: string }
   | { kind: 'illustration'; id: IllustrationId; caption: Text }
   | { kind: 'callout'; text: Text }
-  | { kind: 'image'; src: Text; alt: Text };
+  | { kind: 'image'; src: Text; alt: Text; width: number; height: number };
 
 export type Figure = Extract<Block, { kind: 'illustration' | 'image' }>;
 

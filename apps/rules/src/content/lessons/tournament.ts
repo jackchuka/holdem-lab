@@ -9,6 +9,8 @@ const pic = (id: IllustrationId, ja: string, en: string): Block => ({ kind: 'ill
 export const CLOCK_SCREEN: Extract<Block, { kind: 'image' }> = {
   kind: 'image',
   src: { ja: 'clock-participant-ja.png', en: 'clock-participant-en.png' },
+  width: 702,
+  height: 781,
   alt: {
     ja: 'Clock の参加者画面。LEVEL 2、残り時間 11:24、ブラインド 200 / 400、アンティ 400。次は 300 / 600・アンティ 600、次の休憩まで 26:24',
     en: 'The Clock participant screen: LEVEL 2, 11:24 left, blinds 200 / 400, ante 400. Next: 300 / 600 with ante 600. Until break: 26:24',
@@ -38,7 +40,7 @@ const howTournamentsWork: Lesson = {
     ),
     h('優勝と順位', 'Winning and finishing places'),
     p(
-      '最後まで1人だけチップが残った人が優勝です。そのとき、その人はテーブルのチップを全部持っています。',
+      '最後に1人だけ残った人が優勝です。そのとき、その人はテーブルのチップを全部持っています。',
       'The last player with chips wins. By then, that player holds every chip on the table.',
     ),
     p(
@@ -97,21 +99,21 @@ const blindsGoUp: Lesson = {
       'ハンドの途中でレベルが変わったときは、そのハンドは前の額のまま最後まで続けます。新しい額になるのは次のハンドからです。',
       'If the level changes in the middle of a hand, that hand finishes at the old amounts. The new blinds start with the next hand.',
     ),
-    h('アンテ', 'Antes'),
+    h('アンティ', 'Antes'),
     p(
-      'レベルが進むと、ブラインドのほかにアンテ（アンティともいいます）が加わります。アンテは、カードを配る前にポットへ入れる追加のチップで、そのハンドに勝った人のものになります。',
-      'After a few levels, an ante is added on top of the blinds. The ante is extra chips put into the pot before the cards are dealt, and it goes to whoever wins the hand.',
+      'レベルによっては、ブラインドのほかにアンティが加わります。アンティは、カードを配る前にポットへ入れる追加のチップで、そのハンドに勝った人のものになります。',
+      'Some levels add an ante on top of the blinds. The ante is extra chips put into the pot before the cards are dealt, and it goes to whoever wins the hand.',
     ),
     p(
-      'ホームゲームでは、BB の人がテーブル全員分のアンテをまとめて払う形がよく使われます。これを BB アンテといいます。BB アンテの額は BB と同じにすることが多く、BB の人は BB とアンテの両方を出します。',
-      "Home games usually use a big blind ante: the player in the big blind pays the whole table's ante in one go. It is often the same size as the big blind, so the big blind player puts in both the big blind and the ante.",
+      '最近のトーナメントでは、BB の人がテーブル全員分のアンティをまとめて払う形がよく使われます。これを BB アンティといいます。Clock もこの形です。BB アンティの額は BB と同じにすることが多く、BB の人は BB とアンティの両方を出します。',
+      "Most tournaments today use a big blind ante: the player in the big blind pays the whole table's ante in one go. Clock works this way too. The ante is often the same size as the big blind, so the big blind player puts in both the big blind and the ante.",
     ),
     p(
-      'アンテは BB とは別に数えます。BB アンテを出しても、BB の人が賭けている額は BB のままで、ほかの人がコールする額も BB と同じです。',
+      'アンティは BB とは別に数えます。BB アンティを出しても、BB の人が賭けている額は BB のままで、ほかの人がコールする額も BB と同じです。',
       'The ante is counted separately from the big blind. It does not add to the big blind, so calling still costs the size of the big blind.',
     ),
     p(
-      '全員が1人ずつ少額のアンテを払う、昔ながらの形もあります。',
+      '全員が毎ハンド少しずつアンティを払う、昔ながらの形もあります。',
       'There is also the traditional form, where every player pays a small ante each hand.',
     ),
     h('休憩', 'Breaks'),
@@ -121,10 +123,11 @@ const blindsGoUp: Lesson = {
     ),
     h('Clock の画面の見方', 'Reading the Clock screen'),
     p(
-      'ブラインドの額と残り時間は、Clock のようなブラインドクロックのアプリで表示します。Clock では、QR コードを読み取ると、自分のスマホにも同じ画面が出ます。下は、その参加者向けの画面です。',
-      'The blinds and the time left are shown on a blind clock app such as Clock. With Clock, you can scan a QR code to get the same screen on your own phone. Below is that participant screen.',
+      'ブラインドの額と残り時間は、Clock のようなブラインドクロックのアプリで表示します。Clock では、QR コードを読み取ると、自分のスマホでもブラインドと残り時間を見られます。下は、参加者のスマホに出る画面の例です。',
+      'The blinds and the time left are shown on a blind clock app such as Clock. With Clock, you can scan a QR code to follow the blinds and the time left on your own phone. Below is an example of what players see on their phones.',
     ),
     CLOCK_SCREEN,
+    p('一番上は大会の名前です。', 'The name of the tournament is at the top.'),
     p('「LEVEL 2」：いまのレベルです。2番目のレベルを表します。', '"LEVEL 2": the current level, here the second one.'),
     p(
       '「11:24」：このレベルの残り時間です。0 になると次のレベルに進みます。',
@@ -135,11 +138,11 @@ const blindsGoUp: Lesson = {
       '"200 / 400": the small blind on the left and the big blind on the right. The small blind posts 200 and the big blind posts 400.',
     ),
     p(
-      '「アンティ 400」：BB アンテの額です。BB の人は、BB の 400 に加えて、アンテの 400 も出します。',
+      '「アンティ 400」：BB アンティの額です。BB の人は、BB の 400 に加えて、アンティの 400 も出します。',
       '"Ante 400": the big blind ante. The big blind player puts in the ante of 400 as well as the big blind of 400.',
     ),
     p(
-      '「次」：次のレベルのブラインドとアンテです。',
+      '「次」：次のレベルのブラインドとアンティです。',
       '"Next": the blinds and ante for the next level.',
     ),
     p('「次の休憩まで」：休憩が始まるまでの時間です。', '"Until break": the time until the next break.'),

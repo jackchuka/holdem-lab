@@ -67,7 +67,7 @@ const questions: Question[] = [
     options: [opt('200', '200'), opt('400', '400'), opt('800', '800'), opt('1200', '1200')],
     answer: [2],
     why: tx(
-      'BB の 400 と、BB アンテの 400 の両方を出すので、合わせて 800 です。',
+      'BB の 400 と、BB アンティの 400 の両方を出すので、合わせて 800 です。',
       'The big blind player puts in the big blind of 400 and the ante of 400, so 800 in all.',
     ),
   },
