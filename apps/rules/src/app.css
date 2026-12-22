@@ -28,3 +28,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet-close { background: none; border: 0; font-size: 22px; line-height: 1; padding: 0 4px; }
 .editor { display: flex; flex-direction: column; gap: 10px; }
 .setting { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 6px 0; font-size: 18px; }
+.hero h2 { font-size: 26px; margin: 6px 0 4px; }
+.hero p { margin: 0 0 18px; color: var(--muted); font-size: 18px; }
+.toc-section { background: var(--surface); border: 1px solid var(--btn-border); border-radius: 16px; padding: 14px 16px; margin-bottom: 14px; }
+.toc-head { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 20px; margin-bottom: 6px; }
+.toc-head small { font-weight: 400; color: var(--muted); font-size: 16px; }
+.toc-section ul { list-style: none; margin: 0; padding: 0; }
+.toc-section li { border-top: 1px solid var(--btn-border); }
+.toc-section li:first-child { border-top: 0; }
+.toc-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 0; background: none; border: 0; text-align: left; font-size: 18px; }
+.toc-item-title { flex: 1; }
+.mark { width: 22px; text-align: center; color: var(--muted); }
+.done .mark { color: var(--ok-text, var(--ok)); }
+.next-badge { font-size: 14px; background: var(--accent); color: var(--accent-fg); padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.score { font-size: 16px; color: var(--muted); }
+.reader-bar { display: flex; align-items: center; gap: 10px; padding: 8px 0 12px; border-bottom: 1px solid var(--btn-border); }
+.reader-title { flex: 1; margin: 0; font-size: 20px; text-align: center; }
+.reader-position { color: var(--muted); font-size: 16px; }
+.link-button { background: none; border: 0; padding: 4px 0; font-size: 16px; color: var(--fg); text-align: left; }
+.reader-body { font-size: 18px; line-height: 1.7; padding-top: 12px; }
+.block-heading { font-size: 20px; margin: 18px 0 6px; }
+.block-paragraph { margin: 0 0 12px; }
+.block-cards, .block-illustration { margin: 12px 0; }
+.block-cards figcaption, .block-illustration figcaption { color: var(--muted); font-size: 16px; margin-top: 6px; }
+.card-row { display: flex; gap: 4px; align-items: center; }
+.hand-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--btn-border); }
+.hand-row-name { font-size: 18px; font-weight: 700; }
+.hand-row-note { font-size: 16px; color: var(--muted); }
+.callout { background: var(--surface); border: 1px solid var(--btn-border); border-radius: 12px; padding: 12px 14px; font-size: 18px; margin: 14px 0; }
+.illustration { min-height: 120px; border: 1px dashed var(--btn-border); border-radius: 12px; }
+.reader-end { height: 1px; }
+.pager { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0 20px; border-top: 1px solid var(--btn-border); }
+.pager-next { margin-left: auto; font-weight: 700; text-align: right; }

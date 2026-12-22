@@ -9,7 +9,18 @@ export const fixture: Content = {
       id: 'basics',
       title: t('b'),
       lessons: [
-        { id: 'hand-rankings', title: t('h'), blocks: [] },
+        {
+          id: 'hand-rankings',
+          title: t('h'),
+          blocks: [
+            { kind: 'heading', text: t('Heading') },
+            { kind: 'paragraph', text: t('Paragraph') },
+            { kind: 'cards', cards: 'AhKh', caption: t('Caption') },
+            { kind: 'hand-row', name: t('Flush'), note: t('Five suited'), cards: 'AsKsQs' },
+            { kind: 'illustration', id: 'peek-cover', caption: t('Illustration caption') },
+            { kind: 'callout', text: t('Callout') },
+          ],
+        },
         { id: 'betting', title: t('b'), blocks: [] },
       ],
     },
