@@ -29,7 +29,7 @@ const flop = (stacks: number[]): TableState => ({
   street: 'flop',
   currentBet: 0,
   lastRaise: 0,
-  shortRaises: 0,
+  facedAt: stacks.map(() => 0),
   board: 'Kc 7d 2s',
   button: 0,
   bb: 100,
@@ -134,6 +134,25 @@ describe('short all-in raises', () => {
     ]);
     expect(s.toAct).toBe(1);
     expect(legalActions(s).raise).toEqual({ min: 310, max: 1000 });
+  });
+
+  it('reopen the betting only for players facing a full raise since they last acted', () => {
+    // Five seats, button 0: P1 acts first on the flop, then P2, P3, P4, P0.
+    let s = run(flop([1000, 1000, 150, 1000, 210]), [
+      [1, { type: 'bet', to: 100 }],
+      [2, { type: 'all-in' }],
+      [3, { type: 'call' }],
+      [4, { type: 'all-in' }],
+      [0, { type: 'call' }],
+    ]);
+    expect(s.toAct).toBe(1);
+    expect(legalActions(s).raise).toEqual({ min: 310, max: 1000 });
+    s = apply(s, 1, { type: 'call' });
+    expect(s.toAct).toBe(3);
+    expect(raiseBlock(s)).toBe('acted');
+    expect(legalActions(s)).toMatchObject({ raise: null, call: 60, allIn: null });
+    expect(() => apply(s, 3, { type: 'raise', to: 310 })).toThrow(IllegalAction);
+    expect(apply(s, 3, { type: 'call' }).toAct).toBe(-1);
   });
 });
 
