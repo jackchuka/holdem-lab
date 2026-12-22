@@ -1,3 +1,4 @@
+import { categoryOf, evaluate, parseCards } from '@holdem-lab/engine';
 import { describe, expect, it } from 'vitest';
 import {
   cardProblems,
@@ -48,6 +49,33 @@ describe('content', () => {
 
   it('has the two sections', () => {
     expect(SECTIONS.map((s) => s.id)).toEqual(['basics', 'tournament']);
+  });
+
+  it('every lesson has a picture', () => {
+    const bare = SECTIONS.flatMap((s) => s.lessons)
+      .filter((l) => !l.blocks.some((b) => b.kind === 'cards' || b.kind === 'hand-row' || b.kind === 'illustration'))
+      .map((l) => l.id);
+    expect(bare).toEqual([]);
+  });
+
+  it('basics has the eight lessons in order', () => {
+    expect(SECTIONS[0].lessons.map((l) => l.id)).toEqual([
+      'cards',
+      'hand-rankings',
+      'best-five',
+      'ties',
+      'hand-flow',
+      'your-turn',
+      'handling-cards',
+      'table-manners',
+    ]);
+  });
+
+  it('the hand rankings show each hand from strongest to weakest', () => {
+    const rows = lessonById('hand-rankings')!.lesson.blocks.flatMap((b) => (b.kind === 'hand-row' ? [b.cards] : []));
+    const ranks = rows.map((c) => evaluate(parseCards(c)));
+    expect(ranks.map(categoryOf)).toEqual([8, 8, 7, 6, 5, 4, 3, 2, 1, 0]);
+    expect(ranks[0]).toBeGreaterThan(ranks[1]);
   });
 });
 
